@@ -8,7 +8,9 @@ ASuuderStoryBeat::ASuuderStoryBeat() {
     Trigger = CreateDefaultSubobject<UBoxComponent>(TEXT("StoryTrigger"));
     SetRootComponent(Trigger);
     Trigger->SetBoxExtent(FVector(100.0f, 100.0f, 120.0f));
-    Trigger->SetCollisionProfileName(TEXT("BlockAll"));
+    Trigger->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+    Trigger->SetCollisionResponseToAllChannels(ECR_Ignore);
+    Trigger->SetCollisionResponseToChannel(ECC_Visibility, ECR_Block);
 }
 
 void ASuuderStoryBeat::OnSuuderInteract_Implementation(AActor* Interactor) {
