@@ -4,29 +4,21 @@
 
 > Чи харанхуйгаас зугтаж чадна. Харин өөрийнхөө сүүдрээс зугтаж чадахгүй.
 
-KHAR SUUDER is a single-player, first-person psychological horror survival game set in a fictional remote settlement in northern Mongolia during the winter of 1998. Its central themes are memory, identity, grief, folklore-inspired mystery, and the fear of being replaced by something that remembers your life better than you do.
+A single-player, first-person psychological horror survival game set in a fictional remote settlement in northern Mongolia during winter 1998. The story explores memory, identity, grief, and the fear of being replaced by something that remembers your life better than you do.
 
 ## Project status
 
-**Development stage: Foundation / pre-production.**
-
-This repository was newly created and is being initialized. The first milestone is a small, testable vertical slice—not a claim that the full 6–8 hour game is already playable.
+**Foundation / pre-production.** The repository contains the story bible, design documents, Unreal Engine 5.6 C++ scaffold, and a greybox level-generation script. It is not yet a compiled or verified playable build.
 
 ## Creative pillars
 
-1. **Mongolian atmosphere:** winter steppe, isolated settlements, gers, old research buildings, burial landscapes, wind, silence, and carefully researched cultural details.
-2. **Psychological horror:** uncertainty, unreliable memories, environmental storytelling, and restrained scares.
-3. **The shadow mechanic:** the protagonist's shadow gradually stops behaving like its owner.
-4. **Survival without power fantasy:** limited light, careful exploration, puzzles, hiding, and escape.
-5. **Narrative consequence:** discoveries and decisions shape four planned endings.
+1. Mongolian atmosphere: winter steppe, isolated settlements, gers, old research buildings, burial landscapes, wind, and silence.
+2. Psychological horror: uncertainty, unreliable memories, environmental storytelling, restrained scares.
+3. The shadow mechanic: the protagonist's shadow gradually stops behaving like its owner.
+4. Survival without power fantasy: limited light, careful exploration, puzzles, hiding, and escape.
+5. Narrative consequence: discoveries and decisions shape four planned endings.
 
-## Story premise
-
-In 1998, 27-year-old Bat-Erdene receives a letter from his missing father, Ganzorig, warning him not to return to Khukh Tal. He goes anyway. The settlement appears abandoned, yet meals are warm, radios whisper his name, and familiar people seem to remember events that never happened.
-
-The local legend speaks of three shadows: body, soul, and the memories a person refuses to face. Beneath the settlement, Ganzorig's research has blurred the boundary between memory and identity.
-
-The folklore and ritual elements in this game are fictional creative inventions, not claims about authentic Mongolian religious practice or historical events.
+The Three Shadows legend and supernatural rules are fictional inventions for this game, not claims about authentic Mongolian religious practice or historical events.
 
 ## Planned experience
 
@@ -34,44 +26,61 @@ The folklore and ritual elements in this game are fictional creative inventions,
 - Camera: First person
 - Player count: Single player
 - Target platform: Windows x64
-- Target engine: Unreal Engine 5
+- Engine: Unreal Engine 5.6
 - Languages: Mongolian and English
 - Target playtime: 6–8 hours
 - Planned structure: 8 chapters, 4 endings
 
-## Initial vertical slice
-
-The first playable milestone covers the opening 20–30 minutes:
-
-- first-person movement and camera
-- flashlight with battery drain and recharge pickups
-- basic interaction and readable notes
-- a small snowy roadside / abandoned ger environment
-- one scripted shadow event
-- a simple objective flow
-- save/load foundation
-- subtitles and Mongolian-first UI
-
 ## Repository map
 
-- `docs/GAME_DESIGN.md` — game design and gameplay systems
-- `docs/STORY_BIBLE.md` — canon, characters, chapters, twists, endings
-- `docs/VERTICAL_SLICE.md` — first playable milestone and acceptance criteria
-- `docs/TECHNICAL_PLAN.md` — Unreal architecture and implementation order
-- `docs/CONTENT_GUIDE.md` — visual, audio, and cultural direction
+- docs/GAME_DESIGN.md — gameplay systems and design pillars
+- docs/STORY_BIBLE.md — canon, characters, chapters, twist, endings
+- docs/VERTICAL_SLICE.md — first playable milestone and acceptance criteria
+- docs/TECHNICAL_PLAN.md — Unreal architecture and implementation order
+- docs/CONTENT_GUIDE.md — visual, audio, and cultural direction
+- Content/Python/create_vertical_slice_map.py — editor script for the first greybox level
+- scripts/validate_project.py — repository structure and syntax checks
+
+## Create the first greybox level
+
+1. Install Unreal Engine 5.6 and the C++ development workload for Visual Studio.
+2. Clone this repository and open Suuder.uproject.
+3. Allow Unreal to generate project files and compile the Suuder module.
+4. In Unreal Editor, open Tools → Execute Python Script.
+5. Run Content/Python/create_vertical_slice_map.py.
+6. The script creates and saves /Game/Maps/L_SnowRoad with a primitive snowfield, road, ger blockout, clue props, fog, lights, distant silhouette, and PlayerStart.
+7. Set L_SnowRoad as the Editor Startup Map and Game Default Map in Project Settings → Maps & Modes, then save project settings.
+8. Press Play to test the greybox.
+
+The map generator uses Unreal's built-in primitive meshes. Its output is a blockout for layout testing, not final environment art.
+
+## Controls in the prototype
+
+- WASD — move
+- Mouse — look
+- F — flashlight
+- E — interact
+
+## Validation
+
+GitHub Actions runs python scripts/validate_project.py on pushes and pull requests. This validates project structure, descriptor JSON, input mappings, expected source markers, and Python syntax. It does not compile Unreal C++, launch the editor, package the game, or prove runtime behavior.
+
+## Current limitations
+
+- No compiled Windows executable is included.
+- No Unreal binary map or final art assets are committed; generate the first map with the editor script.
+- The flashlight currently uses a point-light placeholder.
+- Interactable Blueprint content, battery pickup actors, HUD, save/load, and the first scripted shadow event remain to be implemented.
+- Unreal build and runtime verification require the engine toolchain on Windows.
 
 ## Development principles
 
 - Build and test one vertical slice before expanding all chapters.
-- Prefer original or properly licensed assets; track asset provenance.
-- Keep culturally specific material respectful and distinguish fictional lore from documented tradition.
+- Prefer original or properly licensed assets and track provenance.
+- Distinguish fictional lore from documented Mongolian tradition.
 - Never label a feature complete until it has been implemented and tested in an actual build.
 - Keep performance targets realistic for a Windows PC with 16 GB RAM and an RTX 4060.
 
-## Current limitations
-
-This repository initialization does not include Unreal Engine binaries, compiled Windows builds, marketplace assets, or a verified playable executable. Those require the Unreal Engine toolchain and a Windows build/test environment. Source and project documentation will be developed here in verifiable increments.
-
 ## License
 
-No license has been selected yet. All rights reserved by default until a license is explicitly added.
+No license has been selected. All rights reserved by default until a license is explicitly added.
