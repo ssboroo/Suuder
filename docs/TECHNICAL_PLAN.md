@@ -9,18 +9,19 @@ Target Unreal Engine 5.6 for a first-person Windows PC game. Keep the engine ver
 - Player: movement, camera, interaction trace, flashlight and battery.
 - Interaction: Blueprint-native interactable interface.
 - Interactables: reusable battery/evidence pickup actor.
+- Save: SaveGame object storing player transform, battery, flashlight state, and reserved fields for evidence/objective state.
 - Narrative: objective state, evidence records, dialogue triggers, story flags.
 - Horror: authored anomaly triggers first; AI director later.
-- Save: versioned save-game data.
 - UI: HUD prompts, subtitles, journal, pause/settings.
 
 Use C++ for reusable game rules and Blueprint for level scripting, authored scare timing, lighting cues, and content assembly.
 
 ## Current C++ source layout
 
-- Source/Suuder/Player — first-person character, camera, flashlight, battery.
+- Source/Suuder/Player — first-person character, camera, flashlight, battery, quick save/load.
 - Source/Suuder/Interaction — typed Blueprint interaction interface.
 - Source/Suuder/Interactables — battery and evidence pickup actor.
+- Source/Suuder/Save — SaveGame data model.
 - Source/Suuder/Game — default game mode.
 
 ## Content layout
@@ -44,8 +45,8 @@ Content/Python/create_vertical_slice_map.py uses Unreal Editor Python and built-
 2. Generate and save the first greybox map.
 3. Place a battery pickup and an evidence pickup; configure their properties.
 4. Add a contextual interaction prompt and a battery HUD.
-5. Implement objective and evidence journal state.
-6. Add save/load for player transform, objective state, evidence, and battery.
+5. Connect evidence pickup to a journal and objective state.
+6. Extend save/load to persist evidence, objective, and story flags.
 7. Author the first shadow anomaly as a controlled level sequence.
 8. Package and test on Windows.
 
@@ -56,6 +57,8 @@ Current keyboard/mouse mappings:
 - Mouse: look.
 - F: flashlight.
 - E: interact.
+- F5: quick save.
+- F9: quick load.
 
 Sprint, crouch, pause, and remapping are later tasks.
 
