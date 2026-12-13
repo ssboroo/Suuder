@@ -4,7 +4,8 @@
 #include "SuuderCharacter.generated.h"
 
 class UCameraComponent;
-class USpotLightComponent;\nclass USuuderHUDWidget;
+class USpotLightComponent;
+class USuuderHUDWidget;
 
 UCLASS()
 class SUUDER_API ASuuderCharacter : public ACharacter {
@@ -17,7 +18,9 @@ public:
     float GetBatteryFraction() const;
 
     UFUNCTION(BlueprintPure, Category="Suuder|Equipment")
-    bool IsFlashlightOn() const { return bFlashlightOn; }\n\n    const TArray<FText>& GetEvidenceJournalEntries() const { return EvidenceJournalEntries; }
+    bool IsFlashlightOn() const { return bFlashlightOn; }
+
+    const TArray<FText>& GetEvidenceJournalEntries() const { return EvidenceJournalEntries; }
 
     UFUNCTION(BlueprintCallable, Category="Suuder|Equipment")
     void AddBattery(float Seconds);
@@ -40,7 +43,10 @@ protected:
     TObjectPtr<UCameraComponent> FirstPersonCamera;
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Suuder|Equipment")
-    TObjectPtr<USpotLightComponent> Flashlight;\n\n    UPROPERTY()\n    TObjectPtr<USuuderHUDWidget> HUDWidget;
+    TObjectPtr<USpotLightComponent> Flashlight;
+
+    UPROPERTY()
+    TObjectPtr<USuuderHUDWidget> HUDWidget;
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Suuder|Equipment", meta=(ClampMin="1.0"))
     float MaxBatterySeconds = 420.0f;
