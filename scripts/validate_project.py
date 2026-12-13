@@ -31,6 +31,8 @@ REQUIRED = [
     "Source/Suuder/Game/SuuderGameMode.cpp",
     "Config/DefaultInput.ini",
     "Content/Python/create_vertical_slice_map.py",
+    "scripts/build_windows_demo.ps1",
+    ".github/workflows/windows-demo.yml",
     "docs/STORY_BIBLE.md",
     "docs/VERTICAL_SLICE.md",
 ]
@@ -101,7 +103,7 @@ map_script = ROOT / "Content/Python/create_vertical_slice_map.py"
 try:
     map_source = map_script.read_text(encoding="utf-8")
     compile(map_source, str(map_script), "exec")
-    for actor_class in ("SuuderShadowEvent", "SuuderStoryBeat", "SuuderStalker", "SuuderAmbientDirector", "NavMeshBoundsVolume"):
+    for actor_class in ("SuuderShadowEvent", "SuuderStoryBeat", "SuuderStalker", "SuuderAmbientDirector", "SuuderPickupActor", "NavMeshBoundsVolume"):
         if actor_class not in map_source:
             fail(f"greybox map does not place required chapter-one actor: {actor_class}")
 except SyntaxError as exc:
