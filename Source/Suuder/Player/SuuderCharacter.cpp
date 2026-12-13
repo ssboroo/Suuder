@@ -10,7 +10,8 @@
 #include "Kismet/GameplayStatics.h"
 #include "Save/SuuderSaveGame.h"
 #include "UI/SuuderHUDWidget.h"
-#include "Blueprint/UserWidget.h"\n#include "Story/SuuderStoryBeat.h"
+#include "Blueprint/UserWidget.h"
+#include "Story/SuuderStoryBeat.h"
 
 namespace {
     const TCHAR* SuuderSaveSlot = TEXT("KHARSUUDER_SAVE");
@@ -67,7 +68,9 @@ void ASuuderCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
     PlayerInputComponent->BindAxis(TEXT("LookUp"), this, &APawn::AddControllerPitchInput);
     PlayerInputComponent->BindAction(TEXT("ToggleFlashlight"), IE_Pressed, this, &ASuuderCharacter::ToggleFlashlight);
     PlayerInputComponent->BindAction(TEXT("Interact"), IE_Pressed, this, &ASuuderCharacter::Interact);
-    PlayerInputComponent->BindAction(TEXT("OpenJournal"), IE_Pressed, this, &ASuuderCharacter::ShowJournal);\n    PlayerInputComponent->BindAction(TEXT("StoryChoiceOne"), IE_Pressed, this, &ASuuderCharacter::ChooseStoryOptionOne);\n    PlayerInputComponent->BindAction(TEXT("StoryChoiceTwo"), IE_Pressed, this, &ASuuderCharacter::ChooseStoryOptionTwo);
+    PlayerInputComponent->BindAction(TEXT("OpenJournal"), IE_Pressed, this, &ASuuderCharacter::ShowJournal);
+    PlayerInputComponent->BindAction(TEXT("StoryChoiceOne"), IE_Pressed, this, &ASuuderCharacter::ChooseStoryOptionOne);
+    PlayerInputComponent->BindAction(TEXT("StoryChoiceTwo"), IE_Pressed, this, &ASuuderCharacter::ChooseStoryOptionTwo);
     PlayerInputComponent->BindAction(TEXT("SaveProgress"), IE_Pressed, this, &ASuuderCharacter::SaveProgress);
     PlayerInputComponent->BindAction(TEXT("LoadProgress"), IE_Pressed, this, &ASuuderCharacter::LoadProgress);
 }
