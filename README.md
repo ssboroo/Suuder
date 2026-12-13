@@ -8,7 +8,7 @@ A single-player, first-person psychological horror survival game set in a fictio
 
 ## Project status
 
-**Foundation / pre-production.** The repository contains the story bible, design documents, Unreal Engine 5.6 C++ scaffold, and a greybox level-generation script. It is not yet a compiled or verified playable build.
+**Foundation / pre-production.** The repository contains the story bible, design documents, Unreal Engine 5.6 C++ scaffold, flashlight and pickup source, and a greybox level-generation script. It is not yet a compiled or verified playable build.
 
 ## Creative pillars
 
@@ -69,8 +69,9 @@ GitHub Actions runs python scripts/validate_project.py on pushes and pull reques
 
 - No compiled Windows executable is included.
 - No Unreal binary map or final art assets are committed; generate the first map with the editor script.
-- The flashlight currently uses a point-light placeholder.
-- Interactable Blueprint content, battery pickup actors, HUD, save/load, and the first scripted shadow event remain to be implemented.
+- The flashlight is a cone-light prototype; final flashlight mesh, material, beam tuning, and HUD remain.
+- Battery and evidence pickup actor code exists, but pickup instances and journal UI are not yet authored in the level.
+- Save/load, objective UI, and the first scripted shadow event remain to be implemented.
 - Unreal build and runtime verification require the engine toolchain on Windows.
 
 ## Development principles
