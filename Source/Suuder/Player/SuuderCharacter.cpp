@@ -143,6 +143,9 @@ void ASuuderCharacter::SaveProgress() {
     SaveData->bFlashlightOn = bFlashlightOn;
     SaveData->CollectedEvidenceIds = CollectedEvidenceIds;
     SaveData->EvidenceJournalEntries = EvidenceJournalEntries;
+    SaveData->ResolvedStoryBeatIds = ResolvedStoryBeatIds;
+    SaveData->StoryChoices = StoryChoices;
+    SaveData->CurrentObjective = CurrentObjective;
     if (UGameplayStatics::SaveGameToSlot(SaveData, SuuderSaveSlot, SuuderSaveUserIndex) && GEngine) {
         GEngine->AddOnScreenDebugMessage(-1, 2.0f, FColor::Green, TEXT("Тоглоом хадгалагдлаа"));
     }
@@ -159,6 +162,10 @@ void ASuuderCharacter::LoadProgress() {
     bFlashlightOn = SaveData->bFlashlightOn && BatterySeconds > 0.0f;
     CollectedEvidenceIds = SaveData->CollectedEvidenceIds;
     EvidenceJournalEntries = SaveData->EvidenceJournalEntries;
+    ResolvedStoryBeatIds = SaveData->ResolvedStoryBeatIds;
+    StoryChoices = SaveData->StoryChoices;
+    CurrentObjective = SaveData->CurrentObjective;
+    if (HUDWidget) HUDWidget->SetObjective(CurrentObjective);
     Flashlight->SetVisibility(bFlashlightOn);
     if (GEngine) GEngine->AddOnScreenDebugMessage(-1, 2.0f, FColor::Green, TEXT("Тоглоом ачааллаа"));
 }
