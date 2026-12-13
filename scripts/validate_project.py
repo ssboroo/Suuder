@@ -30,6 +30,7 @@ REQUIRED = [
     "Source/Suuder/Game/SuuderGameMode.h",
     "Source/Suuder/Game/SuuderGameMode.cpp",
     "Config/DefaultInput.ini",
+    "Config/DefaultEngine.ini",
     "Content/Python/create_vertical_slice_map.py",
     "scripts/build_windows_demo.ps1",
     ".github/workflows/windows-demo.yml",
@@ -49,6 +50,10 @@ try:
     project = json.loads((ROOT / "Suuder.uproject").read_text(encoding="utf-8"))
 except (OSError, json.JSONDecodeError) as exc:
     fail(f"invalid Suuder.uproject: {exc}")
+
+engine_config = (ROOT / "Config/DefaultEngine.ini").read_text(encoding="utf-8")
+if "GameDefaultMap=/Game/Maps/L_SnowRoad" not in engine_config:
+    fail("chapter one greybox is not configured as the game default map")
 
 if project.get("FileVersion") != 3:
     fail("unexpected Unreal project descriptor FileVersion")
