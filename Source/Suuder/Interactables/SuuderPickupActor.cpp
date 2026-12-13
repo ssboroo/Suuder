@@ -36,11 +36,12 @@ void ASuuderPickupActor::OnSuuderInteract_Implementation(AActor* Interactor) {
         return;
     }
 
+    ASuuderCharacter* Player = Cast<ASuuderCharacter>(Interactor);
+    if (!Player || EvidenceId.IsNone()) return;
+
+    Player->CollectEvidence(EvidenceId, EvidenceTitle, EvidenceText);
     bConsumed = true;
     Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-    if (GEngine) {
-        const FString Message = EvidenceTitle.ToString() + TEXT("\n") + EvidenceText.ToString();
-        GEngine->AddOnScreenDebugMessage(-1, 8.0f, FColor::White, Message);
-    }
-    UE_LOG(LogTemp, Log, TEXT("KHAR SUUDER Evidence: %s - %s"), *EvidenceTitle.ToString(), *EvidenceText.ToString());
+    SetActorHiddenInGame(true);
+    UE_LOG(LogTemp, Log, TEXT("KHAR SUUDER Evidence [%s]: %s"), *EvidenceId.ToString(), *EvidenceTitle.ToString());
 }
