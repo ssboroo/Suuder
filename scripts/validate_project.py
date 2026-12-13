@@ -70,7 +70,7 @@ for key in ("Key=W", "Key=A", "Key=S", "Key=D", "Key=MouseX", "Key=MouseY", "Key
         fail(f"missing input mapping: {key}")
 
 character = (ROOT / "Source/Suuder/Player/SuuderCharacter.cpp").read_text(encoding="utf-8")
-for token in ("ToggleFlashlight", "BatterySeconds", "LineTraceSingleByChannel", "Execute_OnSuuderInteract", "USpotLightComponent", "SaveGameToSlot", "LoadGameFromSlot", "CollectEvidence", "ShowJournal", "EvidenceJournalEntries", "StartSprint", "StopSprint", "EmitSprintNoise"):
+for token in ("InitializeHUD", "PossessedBy", "OnRep_Controller", "ToggleFlashlight", "BatterySeconds", "LineTraceSingleByChannel", "Execute_OnSuuderInteract", "USpotLightComponent", "SaveGameToSlot", "LoadGameFromSlot", "CollectEvidence", "ShowJournal", "EvidenceJournalEntries", "StartSprint", "StopSprint", "EmitSprintNoise"):
     if token not in character:
         fail(f"character implementation missing expected feature: {token}")
 
