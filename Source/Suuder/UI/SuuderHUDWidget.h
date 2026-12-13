@@ -13,6 +13,8 @@ class SUUDER_API USuuderHUDWidget : public UUserWidget {
 public:
     UFUNCTION(BlueprintCallable, Category="Suuder|HUD")
     void ToggleJournal();
+    void ShowDialogue(const FText& Speaker, const FText& Dialogue, const FText& ChoiceOne, const FText& ChoiceTwo);
+    void HideDialogue();
 
     UFUNCTION(BlueprintCallable, Category="Suuder|HUD")
     void SetObjective(const FText& Objective);
