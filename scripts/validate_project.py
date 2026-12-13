@@ -19,6 +19,14 @@ REQUIRED = [
     "Source/Suuder/Save/SuuderSaveGame.cpp",
     "Source/Suuder/Horror/SuuderShadowEvent.h",
     "Source/Suuder/Horror/SuuderShadowEvent.cpp",
+    "Source/Suuder/Horror/SuuderStalker.h",
+    "Source/Suuder/Horror/SuuderStalker.cpp",
+    "Source/Suuder/UI/SuuderHUDWidget.h",
+    "Source/Suuder/UI/SuuderHUDWidget.cpp",
+    "Source/Suuder/Story/SuuderStoryBeat.h",
+    "Source/Suuder/Story/SuuderStoryBeat.cpp",
+    "Source/Suuder/Audio/SuuderAmbientDirector.h",
+    "Source/Suuder/Audio/SuuderAmbientDirector.cpp",
     "Source/Suuder/Game/SuuderGameMode.h",
     "Source/Suuder/Game/SuuderGameMode.cpp",
     "Config/DefaultInput.ini",
@@ -50,7 +58,7 @@ if not {"PythonScriptPlugin", "EditorScriptingUtilities"}.issubset(plugin_names)
     fail("Unreal Editor Python plugins are not enabled")
 
 input_config = (ROOT / "Config/DefaultInput.ini").read_text(encoding="utf-8")
-for key in ("Key=W", "Key=A", "Key=S", "Key=D", "Key=MouseX", "Key=MouseY", "Key=F", "Key=E", "Key=F5", "Key=F9", "Key=J"):
+for key in ("Key=W", "Key=A", "Key=S", "Key=D", "Key=MouseX", "Key=MouseY", "Key=F", "Key=E", "Key=F5", "Key=F9", "Key=J", "Key=One", "Key=Two"):
     if key not in input_config:
         fail(f"missing input mapping: {key}")
 
@@ -63,6 +71,26 @@ pickup = (ROOT / "Source/Suuder/Interactables/SuuderPickupActor.cpp").read_text(
 for token in ("AddBattery", "EvidenceTitle", "EvidenceId", "CollectEvidence", "OnSuuderInteract_Implementation"):
     if token not in pickup:
         fail(f"pickup implementation missing expected feature: {token}")
+
+ui_source = (ROOT / "Source/Suuder/UI/SuuderHUDWidget.cpp").read_text(encoding="utf-8")
+for token in ("ГАР ЧИЙДЭН", "ТЭМДЭГЛЭЛ", "ShowDialogue", "SetObjective"):
+    if token not in ui_source:
+        fail(f"Mongolian HUD missing expected feature: {token}")
+
+story_source = (ROOT / "Source/Suuder/Story/SuuderStoryBeat.cpp").read_text(encoding="utf-8")
+for token in ("ResolveChoice", "BeginStoryDialogue", "SetCurrentObjective", "ChoiceOne", "ChoiceTwo"):
+    if token not in story_source:
+        fail(f"story beat missing expected feature: {token}")
+
+stalker_source = (ROOT / "Source/Suuder/Horror/SuuderStalker.cpp").read_text(encoding="utf-8")
+for token in ("OnSeePawn", "OnHearNoise", "MoveToActor", "MoveToLocation"):
+    if token not in stalker_source:
+        fail(f"stalker AI missing expected feature: {token}")
+
+audio_source = (ROOT / "Source/Suuder/Audio/SuuderAmbientDirector.cpp").read_text(encoding="utf-8")
+for token in ("USoundWaveProcedural", "QueueAudio", "PlaySoundAtLocation", "MakeNoise"):
+    if token not in audio_source:
+        fail(f"ambient horror audio missing expected feature: {token}")
 
 shadow_event = (ROOT / "Source/Suuder/Horror/SuuderShadowEvent.cpp").read_text(encoding="utf-8")
 for token in ("OnComponentBeginOverlap", "RevealDuration", "SetHiddenInGame", "Conceal"):
