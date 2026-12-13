@@ -101,8 +101,9 @@ map_script = ROOT / "Content/Python/create_vertical_slice_map.py"
 try:
     map_source = map_script.read_text(encoding="utf-8")
     compile(map_source, str(map_script), "exec")
-    if "SuuderShadowEvent" not in map_source:
-        fail("greybox map does not place the first shadow event")
+    for actor_class in ("SuuderShadowEvent", "SuuderStoryBeat", "SuuderStalker", "SuuderAmbientDirector", "NavMeshBoundsVolume"):
+        if actor_class not in map_source:
+            fail(f"greybox map does not place required chapter-one actor: {actor_class}")
 except SyntaxError as exc:
     fail(f"Unreal map generator has a Python syntax error: {exc}")
 
