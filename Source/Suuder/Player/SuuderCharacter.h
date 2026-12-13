@@ -29,6 +29,8 @@ protected:
     void MoveRight(float Value);
     void ToggleFlashlight();
     void Interact();
+    void SaveProgress();
+    void LoadProgress();
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Suuder|Camera")
     TObjectPtr<UCameraComponent> FirstPersonCamera;
