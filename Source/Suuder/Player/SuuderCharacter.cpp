@@ -45,7 +45,10 @@ void ASuuderCharacter::BeginPlay() {
     BatterySeconds = MaxBatterySeconds;
     if (APlayerController* PC = Cast<APlayerController>(GetController())) {
         HUDWidget = CreateWidget<USuuderHUDWidget>(PC, USuuderHUDWidget::StaticClass());
-        if (HUDWidget) {\n            HUDWidget->AddToViewport(20);\n            HUDWidget->SetObjective(CurrentObjective);\n        }
+        if (HUDWidget) {
+            HUDWidget->AddToViewport(20);
+            HUDWidget->SetObjective(CurrentObjective);
+        }
     }
 }
 
