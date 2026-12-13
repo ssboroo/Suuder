@@ -43,12 +43,27 @@ ASuuderCharacter::ASuuderCharacter() {
 void ASuuderCharacter::BeginPlay() {
     Super::BeginPlay();
     BatterySeconds = MaxBatterySeconds;
-    if (APlayerController* PC = Cast<APlayerController>(GetController())) {
-        HUDWidget = CreateWidget<USuuderHUDWidget>(PC, USuuderHUDWidget::StaticClass());
-        if (HUDWidget) {
-            HUDWidget->AddToViewport(20);
-            HUDWidget->SetObjective(CurrentObjective);
-        }
+    InitializeHUD();
+}
+
+void ASuuderCharacter::PossessedBy(AController* NewController) {
+    Super::PossessedBy(NewController);
+    InitializeHUD();
+}
+
+void ASuuderCharacter::OnRep_Controller() {
+    Super::OnRep_Controller();
+    InitializeHUD();
+}
+
+void ASuuderCharacter::InitializeHUD() {
+    if (HUDWidget || !IsLocallyControlled()) return;
+    APlayerController* PC = Cast<APlayerController>(GetController());
+    if (!PC || !PC->IsLocalController()) return;
+    HUDWidget = CreateWidget<USuuderHUDWidget>(PC, USuuderHUDWidget::StaticClass());
+    if (HUDWidget) {
+        HUDWidget->AddToViewport(20);
+        HUDWidget->SetObjective(CurrentObjective);
     }
 }
 
