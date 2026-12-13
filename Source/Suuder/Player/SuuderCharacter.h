@@ -4,7 +4,7 @@
 #include "SuuderCharacter.generated.h"
 
 class UCameraComponent;
-class UPointLightComponent;
+class USpotLightComponent;
 
 UCLASS()
 class SUUDER_API ASuuderCharacter : public ACharacter {
@@ -34,7 +34,7 @@ protected:
     TObjectPtr<UCameraComponent> FirstPersonCamera;
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Suuder|Equipment")
-    TObjectPtr<UPointLightComponent> Flashlight;
+    TObjectPtr<USpotLightComponent> Flashlight;
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Suuder|Equipment", meta=(ClampMin="1.0"))
     float MaxBatterySeconds = 420.0f;
