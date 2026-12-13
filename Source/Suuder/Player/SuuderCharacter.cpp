@@ -2,9 +2,17 @@
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SpotLightComponent.h"
+#include "Engine/Engine.h"
 #include "Engine/World.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Interaction/SuuderInteractable.h"
+#include "Kismet/GameplayStatics.h"
+#include "Save/SuuderSaveGame.h"
+
+namespace {
+    const TCHAR* SuuderSaveSlot = TEXT("KHARSUUDER_SAVE");
+    constexpr int32 SuuderSaveUserIndex = 0;
+}
 
 ASuuderCharacter::ASuuderCharacter() {
     PrimaryActorTick.bCanEverTick = true;
@@ -49,6 +57,8 @@ void ASuuderCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
     PlayerInputComponent->BindAxis(TEXT("LookUp"), this, &APawn::AddControllerPitchInput);
     PlayerInputComponent->BindAction(TEXT("ToggleFlashlight"), IE_Pressed, this, &ASuuderCharacter::ToggleFlashlight);
     PlayerInputComponent->BindAction(TEXT("Interact"), IE_Pressed, this, &ASuuderCharacter::Interact);
+    PlayerInputComponent->BindAction(TEXT("SaveProgress"), IE_Pressed, this, &ASuuderCharacter::SaveProgress);
+    PlayerInputComponent->BindAction(TEXT("LoadProgress"), IE_Pressed, this, &ASuuderCharacter::LoadProgress);
 }
 void ASuuderCharacter::MoveForward(float Value) {
     if (Controller && FMath::Abs(Value) > KINDA_SMALL_NUMBER) AddMovementInput(GetActorForwardVector(), Value);
@@ -72,6 +82,37 @@ void ASuuderCharacter::Interact() {
             ISuuderInteractable::Execute_OnSuuderInteract(HitActor, this);
         }
     }
+}
+void ASuuderCharacter::SaveProgress() {
+    USuuderSaveGame* SaveData = Cast<USuuderSaveGame>(
+        UGameplayStatics::CreateSaveGameObject(USuuderSaveGame::StaticClass())
+    );
+    if (!SaveData) return;
+
+    SaveData->PlayerTransform = GetActorTransform();
+    SaveData->BatterySeconds = BatterySeconds;
+    SaveData->bFlashlightOn = bFlashlightOn;
+
+    if (UGameplayStatics::SaveGameToSlot(SaveData, SuuderSaveSlot, SuuderSaveUserIndex)) {
+        if (GEngine) GEngine->AddOnScreenDebugMessage(-1, 2.0f, FColor::Green, TEXT("Тоглоом хадгалагдлаа"));
+    }
+}
+void ASuuderCharacter::LoadProgress() {
+    if (!UGameplayStatics::DoesSaveGameExist(SuuderSaveSlot, SuuderSaveUserIndex)) {
+        if (GEngine) GEngine->AddOnScreenDebugMessage(-1, 2.0f, FColor::Yellow, TEXT("Хадгалсан тоглоом олдсонгүй"));
+        return;
+    }
+
+    USuuderSaveGame* SaveData = Cast<USuuderSaveGame>(
+        UGameplayStatics::LoadGameFromSlot(SuuderSaveSlot, SuuderSaveUserIndex)
+    );
+    if (!SaveData) return;
+
+    SetActorTransform(SaveData->PlayerTransform, false, nullptr, ETeleportType::TeleportPhysics);
+    BatterySeconds = FMath::Clamp(SaveData->BatterySeconds, 0.0f, MaxBatterySeconds);
+    bFlashlightOn = SaveData->bFlashlightOn && BatterySeconds > 0.0f;
+    Flashlight->SetVisibility(bFlashlightOn);
+    if (GEngine) GEngine->AddOnScreenDebugMessage(-1, 2.0f, FColor::Green, TEXT("Тоглоом ачааллаа"));
 }
 float ASuuderCharacter::GetBatteryFraction() const {
     return MaxBatterySeconds > 0.0f ? FMath::Clamp(BatterySeconds / MaxBatterySeconds, 0.0f, 1.0f) : 0.0f;
