@@ -16,6 +16,10 @@ ASuuderStoryBeat::ASuuderStoryBeat() {
 void ASuuderStoryBeat::OnSuuderInteract_Implementation(AActor* Interactor) {
     if (bResolved) return;
     if (ASuuderCharacter* Player = Cast<ASuuderCharacter>(Interactor)) {
+        if (Player->HasResolvedStoryBeat(BeatId)) {
+            bResolved = true;
+            return;
+        }
         Player->BeginStoryDialogue(this, Speaker, Dialogue, ChoiceOne, ChoiceTwo);
     }
 }
