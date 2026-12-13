@@ -2,105 +2,68 @@
 
 ## Engine decision
 
-Target Unreal Engine 5 for a first-person Windows PC game. The exact minor version must be pinned after checking the available Windows development environment. Do not upgrade the project version casually once assets and plugins are added.
+Target Unreal Engine 5.6 for a first-person Windows PC game. Keep the engine version pinned while the initial C++ module and project are stabilized.
 
-## Project architecture
+## Runtime architecture
 
-Use a small, modular C++ foundation with Blueprint-authored content.
-
-### Runtime modules
-
-- Player: movement, camera, interaction component.
-- Interaction: interface/base actor and trace-based detection.
-- Inventory: item definitions, pickup handling, key-item state.
-- Survival: flashlight battery and optional stamina.
-- Narrative: objective state, evidence, dialogue triggers, story flags.
-- Horror: authored anomaly triggers and later AI director.
+- Player: movement, camera, interaction trace, flashlight and battery.
+- Interaction: Blueprint-native interactable interface.
+- Interactables: reusable battery/evidence pickup actor.
+- Narrative: objective state, evidence records, dialogue triggers, story flags.
+- Horror: authored anomaly triggers first; AI director later.
 - Save: versioned save-game data.
 - UI: HUD prompts, subtitles, journal, pause/settings.
 
-Keep game rules in C++ where they benefit from consistency and testability. Use Blueprints for level scripting, authored scare timing, lighting cues, and content assembly.
+Use C++ for reusable game rules and Blueprint for level scripting, authored scare timing, lighting cues, and content assembly.
 
-## Suggested source layout
+## Current C++ source layout
 
-```
-Source/
-  Suuder/
-    Suuder.Build.cs
-    Suuder.cpp
-    Suuder.h
-    Player/
-      SuuderCharacter.h
-      SuuderCharacter.cpp
-    Interaction/
-      InteractableInterface.h
-      InteractableInterface.cpp
-      InteractionComponent.h
-      InteractionComponent.cpp
-    Survival/
-      FlashlightComponent.h
-      FlashlightComponent.cpp
-    Narrative/
-      StoryStateSubsystem.h
-      StoryStateSubsystem.cpp
-    Save/
-      SuuderSaveGame.h
-      SuuderSaveGame.cpp
-```
+- Source/Suuder/Player — first-person character, camera, flashlight, battery.
+- Source/Suuder/Interaction — typed Blueprint interaction interface.
+- Source/Suuder/Interactables — battery and evidence pickup actor.
+- Source/Suuder/Game — default game mode.
 
 ## Content layout
 
-```
-Content/
-  Core/
-  Characters/
-  Environments/
-    SnowRoad/
-    GerInterior/
-  Interactables/
-  Narrative/
-    Evidence/
-    Objectives/
-  Horror/
-    ShadowEvents/
-  Audio/
-  UI/
-  Maps/
-    L_SnowRoad
-    L_FirstGer
-```
+- Content/Maps — authored levels.
+- Content/Characters — character assets.
+- Content/Environments — snow road, ger interior, settlement, burial field.
+- Content/Interactables — pickup and evidence Blueprints.
+- Content/Narrative — evidence, objectives, dialogue.
+- Content/Horror — shadow events and audio cues.
+- Content/Audio — ambience, foley, music.
+- Content/UI — HUD, subtitles, journal.
+
+## First greybox generator
+
+Content/Python/create_vertical_slice_map.py uses Unreal Editor Python and built-in primitive meshes to create /Game/Maps/L_SnowRoad. It creates a snowfield, access road, ger blockout, clue props, distant figure marker, lights, fog, and PlayerStart. The script must be run inside the Unreal Editor; repository CI only checks its Python syntax.
 
 ## Implementation order
 
-1. Create a valid Unreal project descriptor and source module.
-2. Implement first-person character and input mapping.
-3. Implement trace-based interaction.
-4. Implement flashlight and battery component.
-5. Implement objective/evidence state.
-6. Implement save game.
-7. Create a greybox snow road and ger.
-8. Add authored shadow sequence.
-9. Add subtitles, pause menu, and accessibility options.
-10. Package and test on Windows.
+1. Confirm the project opens and C++ compiles in Unreal Engine 5.6.
+2. Generate and save the first greybox map.
+3. Place a battery pickup and an evidence pickup; configure their properties.
+4. Add a contextual interaction prompt and a battery HUD.
+5. Implement objective and evidence journal state.
+6. Add save/load for player transform, objective state, evidence, and battery.
+7. Author the first shadow anomaly as a controlled level sequence.
+8. Package and test on Windows.
 
 ## Input
 
-Use Enhanced Input. Default keyboard/mouse mapping:
+Current keyboard/mouse mappings:
 - WASD: move.
 - Mouse: look.
-- Shift: run (optional in slice).
-- Ctrl: crouch (optional in slice).
-- E: interact.
 - F: flashlight.
-- Esc: pause.
+- E: interact.
 
-All actions should be remappable through project settings/UI in a later milestone.
+Sprint, crouch, pause, and remapping are later tasks.
 
 ## Performance
 
 - Start with scalable lighting settings.
-- Use Lumen only after measuring its cost in the actual scene.
-- Use Nanite selectively; it is not a requirement for every asset.
+- Measure Lumen cost before enabling it across the entire level.
+- Use Nanite selectively; it is not mandatory for every asset.
 - Use texture streaming and sensible texture sizes.
 - Prefer baked or simpler lighting for small interiors where visual quality permits.
 - Profile GPU, CPU, memory, and shader compilation separately.
@@ -115,7 +78,7 @@ All actions should be remappable through project settings/UI in a later mileston
 
 ## Build and test
 
-A Windows machine with the pinned Unreal Engine version, Visual Studio C++ workload, Windows SDK, and sufficient disk space is required to compile and package. Repository commits alone do not prove a build works.
+A Windows machine with the pinned Unreal Engine version, Visual Studio C++ workload, Windows SDK, and sufficient disk space is required to compile and package. Repository commits and Python CI checks do not prove a build works.
 
 ## Risks
 
