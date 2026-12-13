@@ -25,6 +25,7 @@ public:
     void BeginStoryDialogue(ASuuderStoryBeat* Beat, const FText& Speaker, const FText& Dialogue, const FText& ChoiceOne, const FText& ChoiceTwo);
     void EndStoryDialogue();
     void RecordStoryChoice(FName BeatId, int32 ChoiceIndex);
+    bool HasResolvedStoryBeat(FName BeatId) const { return ResolvedStoryBeatIds.Contains(BeatId); }
     void SetCurrentObjective(const FText& Objective);
 
     UFUNCTION(BlueprintCallable, Category="Suuder|Equipment")
