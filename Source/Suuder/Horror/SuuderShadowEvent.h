@@ -34,5 +34,6 @@ protected:
         const FHitResult& SweepResult);
 
     void Conceal();
+    FTimerHandle RevealTimer;
     bool bHasTriggered = false;
 };
