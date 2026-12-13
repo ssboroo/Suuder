@@ -10,7 +10,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "Save/SuuderSaveGame.h"
 #include "UI/SuuderHUDWidget.h"
-#include "Blueprint/UserWidget.h"
+#include "Blueprint/UserWidget.h"\n#include "Story/SuuderStoryBeat.h"
 
 namespace {
     const TCHAR* SuuderSaveSlot = TEXT("KHARSUUDER_SAVE");
@@ -67,7 +67,7 @@ void ASuuderCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
     PlayerInputComponent->BindAxis(TEXT("LookUp"), this, &APawn::AddControllerPitchInput);
     PlayerInputComponent->BindAction(TEXT("ToggleFlashlight"), IE_Pressed, this, &ASuuderCharacter::ToggleFlashlight);
     PlayerInputComponent->BindAction(TEXT("Interact"), IE_Pressed, this, &ASuuderCharacter::Interact);
-    PlayerInputComponent->BindAction(TEXT("OpenJournal"), IE_Pressed, this, &ASuuderCharacter::ShowJournal);
+    PlayerInputComponent->BindAction(TEXT("OpenJournal"), IE_Pressed, this, &ASuuderCharacter::ShowJournal);\n    PlayerInputComponent->BindAction(TEXT("StoryChoiceOne"), IE_Pressed, this, &ASuuderCharacter::ChooseStoryOptionOne);\n    PlayerInputComponent->BindAction(TEXT("StoryChoiceTwo"), IE_Pressed, this, &ASuuderCharacter::ChooseStoryOptionTwo);
     PlayerInputComponent->BindAction(TEXT("SaveProgress"), IE_Pressed, this, &ASuuderCharacter::SaveProgress);
     PlayerInputComponent->BindAction(TEXT("LoadProgress"), IE_Pressed, this, &ASuuderCharacter::LoadProgress);
 }
@@ -98,6 +98,31 @@ void ASuuderCharacter::Interact() {
 void ASuuderCharacter::ShowJournal() {
     if (HUDWidget) HUDWidget->ToggleJournal();
 }
+void ASuuderCharacter::BeginStoryDialogue(ASuuderStoryBeat* Beat, const FText& Speaker, const FText& Dialogue, const FText& ChoiceOne, const FText& ChoiceTwo) {
+    if (!Beat || !HUDWidget || ActiveStoryBeat.IsValid()) return;
+    ActiveStoryBeat = Beat;
+    HUDWidget->ShowDialogue(Speaker, Dialogue, ChoiceOne, ChoiceTwo);
+}
+void ASuuderCharacter::EndStoryDialogue() {
+    ActiveStoryBeat.Reset();
+    if (HUDWidget) HUDWidget->HideDialogue();
+}
+void ASuuderCharacter::RecordStoryChoice(FName BeatId, int32 ChoiceIndex) {
+    if (BeatId.IsNone() || ResolvedStoryBeatIds.Contains(BeatId)) return;
+    ResolvedStoryBeatIds.Add(BeatId);
+    StoryChoices.Add(ChoiceIndex);
+}
+void ASuuderCharacter::SetCurrentObjective(const FText& Objective) {
+    CurrentObjective = Objective;
+    if (HUDWidget) HUDWidget->SetObjective(Objective);
+}
+void ASuuderCharacter::ChooseStoryOptionOne() {
+    if (ActiveStoryBeat.IsValid()) ActiveStoryBeat->ResolveChoice(this, 1);
+}
+void ASuuderCharacter::ChooseStoryOptionTwo() {
+    if (ActiveStoryBeat.IsValid()) ActiveStoryBeat->ResolveChoice(this, 2);
+}
+
 void ASuuderCharacter::CollectEvidence(FName EvidenceId, const FText& Title, const FText& Description) {
     if (EvidenceId.IsNone() || CollectedEvidenceIds.Contains(EvidenceId)) return;
     CollectedEvidenceIds.Add(EvidenceId);
