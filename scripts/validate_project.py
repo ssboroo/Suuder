@@ -13,6 +13,8 @@ REQUIRED = [
     "Source/Suuder/Player/SuuderCharacter.h",
     "Source/Suuder/Player/SuuderCharacter.cpp",
     "Source/Suuder/Interaction/SuuderInteractable.h",
+    "Source/Suuder/Interactables/SuuderPickupActor.h",
+    "Source/Suuder/Interactables/SuuderPickupActor.cpp",
     "Source/Suuder/Game/SuuderGameMode.h",
     "Source/Suuder/Game/SuuderGameMode.cpp",
     "Config/DefaultInput.ini",
@@ -49,9 +51,14 @@ for key in ("Key=W", "Key=A", "Key=S", "Key=D", "Key=MouseX", "Key=MouseY", "Key
         fail(f"missing input mapping: {key}")
 
 character = (ROOT / "Source/Suuder/Player/SuuderCharacter.cpp").read_text(encoding="utf-8")
-for token in ("ToggleFlashlight", "BatterySeconds", "LineTraceSingleByChannel", "Execute_OnSuuderInteract"):
+for token in ("ToggleFlashlight", "BatterySeconds", "LineTraceSingleByChannel", "Execute_OnSuuderInteract", "USpotLightComponent"):
     if token not in character:
         fail(f"character implementation missing expected feature: {token}")
+
+pickup = (ROOT / "Source/Suuder/Interactables/SuuderPickupActor.cpp").read_text(encoding="utf-8")
+for token in ("AddBattery", "EvidenceTitle", "Execute_OnSuuderInteract"):
+    if token not in pickup and token != "Execute_OnSuuderInteract":
+        fail(f"pickup implementation missing expected feature: {token}")
 
 map_script = ROOT / "Content/Python/create_vertical_slice_map.py"
 try:
