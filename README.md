@@ -64,6 +64,7 @@ GitHub Actions runs python scripts/validate_project.py on pushes and pull reques
 - No compiled Windows executable is included.
 - No Unreal binary map or final art assets are committed; generate the first map with the editor script.
 - The flashlight is a cone-light prototype; final flashlight mesh, material, beam tuning, and HUD remain.
+- A one-shot apparition trigger is now included in the greybox generator; its silhouette is a temporary primitive placeholder, not final enemy art or AI.
 - Battery and evidence pickup actor code exists, but pickup instances and journal UI are not yet authored in the level.
 - Quick save/load currently stores player transform, battery, and flashlight state; objective/evidence persistence is not yet connected.
 - Unreal build and runtime verification require the engine toolchain on Windows.
