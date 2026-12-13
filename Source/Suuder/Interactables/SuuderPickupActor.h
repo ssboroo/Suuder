@@ -30,6 +30,9 @@ protected:
     float BatteryRestoreSeconds = 120.0f;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Suuder|Evidence")
+    FName EvidenceId = NAME_None;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Suuder|Evidence")
     FText EvidenceTitle;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Suuder|Evidence", meta=(MultiLine="true"))
