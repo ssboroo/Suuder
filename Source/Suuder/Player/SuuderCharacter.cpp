@@ -1,0 +1,79 @@
+#include "Player/SuuderCharacter.h"
+#include "Camera/CameraComponent.h"
+#include "Components/CapsuleComponent.h"
+#include "Components/PointLightComponent.h"
+#include "Engine/World.h"
+#include "GameFramework/CharacterMovementComponent.h"
+
+ASuuderCharacter::ASuuderCharacter() {
+    PrimaryActorTick.bCanEverTick = true;
+    GetCapsuleComponent()->InitCapsuleSize(42.0f, 96.0f);
+    GetCharacterMovement()->MaxWalkSpeed = 260.0f;
+    GetCharacterMovement()->BrakingDecelerationWalking = 1400.0f;
+
+    FirstPersonCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FirstPersonCamera"));
+    FirstPersonCamera->SetupAttachment(GetCapsuleComponent());
+    FirstPersonCamera->SetRelativeLocation(FVector(0.0f, 0.0f, 64.0f));
+    FirstPersonCamera->bUsePawnControlRotation = true;
+    FirstPersonCamera->FieldOfView = 90.0f;
+
+    Flashlight = CreateDefaultSubobject<UPointLightComponent>(TEXT("Flashlight"));
+    Flashlight->SetupAttachment(FirstPersonCamera);
+    Flashlight->SetRelativeLocation(FVector(35.0f, 8.0f, -8.0f));
+    Flashlight->SetIntensity(6500.0f);
+    Flashlight->SetAttenuationRadius(1800.0f);
+    Flashlight->SetSourceRadius(8.0f);
+    Flashlight->SetVisibility(false);
+}
+void ASuuderCharacter::BeginPlay() {
+    Super::BeginPlay();
+    BatterySeconds = MaxBatterySeconds;
+}
+void ASuuderCharacter::Tick(float DeltaSeconds) {
+    Super::Tick(DeltaSeconds);
+    if (bFlashlightOn) {
+        BatterySeconds = FMath::Max(0.0f, BatterySeconds - DeltaSeconds);
+        if (BatterySeconds <= 0.0f) {
+            bFlashlightOn = false;
+            Flashlight->SetVisibility(false);
+        }
+    }
+}
+void ASuuderCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) {
+    Super::SetupPlayerInputComponent(PlayerInputComponent);
+    PlayerInputComponent->BindAxis(TEXT("MoveForward"), this, &ASuuderCharacter::MoveForward);
+    PlayerInputComponent->BindAxis(TEXT("MoveRight"), this, &ASuuderCharacter::MoveRight);
+    PlayerInputComponent->BindAxis(TEXT("Turn"), this, &APawn::AddControllerYawInput);
+    PlayerInputComponent->BindAxis(TEXT("LookUp"), this, &APawn::AddControllerPitchInput);
+    PlayerInputComponent->BindAction(TEXT("ToggleFlashlight"), IE_Pressed, this, &ASuuderCharacter::ToggleFlashlight);
+    PlayerInputComponent->BindAction(TEXT("Interact"), IE_Pressed, this, &ASuuderCharacter::Interact);
+}
+void ASuuderCharacter::MoveForward(float Value) {
+    if (Controller && FMath::Abs(Value) > KINDA_SMALL_NUMBER) AddMovementInput(GetActorForwardVector(), Value);
+}
+void ASuuderCharacter::MoveRight(float Value) {
+    if (Controller && FMath::Abs(Value) > KINDA_SMALL_NUMBER) AddMovementInput(GetActorRightVector(), Value);
+}
+void ASuuderCharacter::ToggleFlashlight() {
+    if (BatterySeconds <= 0.0f) return;
+    bFlashlightOn = !bFlashlightOn;
+    Flashlight->SetVisibility(bFlashlightOn);
+}
+void ASuuderCharacter::Interact() {
+    if (!FirstPersonCamera || !GetWorld()) return;
+    const FVector Start = FirstPersonCamera->GetComponentLocation();
+    const FVector End = Start + FirstPersonCamera->GetForwardVector() * InteractionDistance;
+    FHitResult Hit;
+    FCollisionQueryParams Params(SCENE_QUERY_STAT(SuuderInteract), false, this);
+    if (GetWorld()->LineTraceSingleByChannel(Hit, Start, End, ECC_Visibility, Params)) {
+        if (AActor* HitActor = Hit.GetActor()) {
+            HitActor->CallFunctionByNameWithArguments(TEXT("OnSuuderInteract"), *GLog, nullptr, true);
+        }
+    }
+}
+float ASuuderCharacter::GetBatteryFraction() const {
+    return MaxBatterySeconds > 0.0f ? FMath::Clamp(BatterySeconds / MaxBatterySeconds, 0.0f, 1.0f) : 0.0f;
+}
+void ASuuderCharacter::AddBattery(float Seconds) {
+    BatterySeconds = FMath::Clamp(BatterySeconds + FMath::Max(0.0f, Seconds), 0.0f, MaxBatterySeconds);
+}
