@@ -24,4 +24,10 @@ public:
 
     UPROPERTY(VisibleAnywhere, Category="Suuder|Save", SaveGame)
     FName CurrentObjective = NAME_None;
+
+    UPROPERTY(VisibleAnywhere, Category="Suuder|Save", SaveGame)
+    TArray<FName> ResolvedStoryBeatIds;
+
+    UPROPERTY(VisibleAnywhere, Category="Suuder|Save", SaveGame)
+    TArray<int32> StoryChoices;
 };
