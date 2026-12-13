@@ -6,6 +6,8 @@
 
 ASuuderPickupActor::ASuuderPickupActor() {
     PrimaryActorTick.bCanEverTick = false;
+    EvidenceTitle = FText::FromString(TEXT("Unknown evidence"));
+    EvidenceText = FText::FromString(TEXT("There is something written here."));
 
     Mesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("PickupMesh"));
     SetRootComponent(Mesh);
@@ -19,15 +21,11 @@ ASuuderPickupActor::ASuuderPickupActor() {
 }
 
 void ASuuderPickupActor::OnSuuderInteract_Implementation(AActor* Interactor) {
-    if (bConsumed) {
-        return;
-    }
+    if (bConsumed) return;
 
     if (PickupType == ESuuderPickupType::Battery) {
         ASuuderCharacter* Player = Cast<ASuuderCharacter>(Interactor);
-        if (!Player) {
-            return;
-        }
+        if (!Player) return;
 
         Player->AddBattery(BatteryRestoreSeconds);
         if (GEngine) {
