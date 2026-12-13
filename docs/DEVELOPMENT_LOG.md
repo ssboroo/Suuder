@@ -47,3 +47,16 @@ Run the latest repository validation, compile the C++ project in Unreal Engine 5
 - Unreal Engine 5.6 C++ compilation and in-editor interaction remain unverified in this environment.
 - The journal is a functional prototype using on-screen messages, not the final UMG visual interface.
 - Evidence pickup actors still need placement and per-instance EvidenceId/title/description configuration in the map.
+
+
+## 2026-12-13 — First scripted horror event
+
+### Added
+- Added a reusable overlap-triggered apparition actor with a one-shot reveal, configurable reveal duration, and optional self-destruction.
+- Updated the snow-road greybox generator to place the first apparition trigger on the route toward the ger.
+- Extended repository validation to require the horror-event source and verify that the map generator places it.
+
+### Not yet verified
+- This is a scripted visual scare prototype, not a pursuing enemy or adaptive AI.
+- The silhouette currently uses an Unreal primitive mesh as a placeholder.
+- C++ compilation and in-editor trigger behavior still require Unreal Engine 5.6 validation.
