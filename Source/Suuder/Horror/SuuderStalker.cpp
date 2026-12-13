@@ -10,7 +10,7 @@ ASuuderStalker::ASuuderStalker() {
     PrimaryActorTick.bCanEverTick = false;
     AutoPossessAI = EAutoPossessAI::PlacedInWorldOrSpawned;
     AIControllerClass = AAIController::StaticClass();
-    GetCharacterMovement()->MaxWalkSpeed = 190.0f;
+    GetCharacterMovement()->MaxWalkSpeed = 300.0f;
     Sensing = CreateDefaultSubobject<UPawnSensingComponent>(TEXT("PawnSensing"));
     Sensing->SightRadius = 1500.0f;
     Sensing->SetPeripheralVisionAngle(58.0f);
