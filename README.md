@@ -8,17 +8,7 @@ A single-player, first-person psychological horror survival game set in a fictio
 
 ## Project status
 
-**Foundation / pre-production.** The repository contains the story bible, design documents, Unreal Engine 5.6 C++ scaffold, flashlight and pickup source, and a greybox level-generation script. It is not yet a compiled or verified playable build.
-
-## Creative pillars
-
-1. Mongolian atmosphere: winter steppe, isolated settlements, gers, old research buildings, burial landscapes, wind, and silence.
-2. Psychological horror: uncertainty, unreliable memories, environmental storytelling, restrained scares.
-3. The shadow mechanic: the protagonist's shadow gradually stops behaving like its owner.
-4. Survival without power fantasy: limited light, careful exploration, puzzles, hiding, and escape.
-5. Narrative consequence: discoveries and decisions shape four planned endings.
-
-The Three Shadows legend and supernatural rules are fictional inventions for this game, not claims about authentic Mongolian religious practice or historical events.
+**Foundation / pre-production.** The repository contains the story bible, design documents, Unreal Engine 5.6 C++ scaffold, movement, cone flashlight, battery/evidence interactions, quick save/load source, and a greybox level-generation script. It is not yet a compiled or verified playable build.
 
 ## Planned experience
 
@@ -30,6 +20,8 @@ The Three Shadows legend and supernatural rules are fictional inventions for thi
 - Languages: Mongolian and English
 - Target playtime: 6–8 hours
 - Planned structure: 8 chapters, 4 endings
+
+The Three Shadows legend and supernatural rules are fictional inventions for this game, not claims about authentic Mongolian religious practice or historical events.
 
 ## Repository map
 
@@ -54,12 +46,14 @@ The Three Shadows legend and supernatural rules are fictional inventions for thi
 
 The map generator uses Unreal's built-in primitive meshes. Its output is a blockout for layout testing, not final environment art.
 
-## Controls in the prototype
+## Prototype controls
 
 - WASD — move
 - Mouse — look
 - F — flashlight
 - E — interact
+- F5 — quick save
+- F9 — quick load
 
 ## Validation
 
@@ -71,7 +65,7 @@ GitHub Actions runs python scripts/validate_project.py on pushes and pull reques
 - No Unreal binary map or final art assets are committed; generate the first map with the editor script.
 - The flashlight is a cone-light prototype; final flashlight mesh, material, beam tuning, and HUD remain.
 - Battery and evidence pickup actor code exists, but pickup instances and journal UI are not yet authored in the level.
-- Save/load, objective UI, and the first scripted shadow event remain to be implemented.
+- Quick save/load currently stores player transform, battery, and flashlight state; objective/evidence persistence is not yet connected.
 - Unreal build and runtime verification require the engine toolchain on Windows.
 
 ## Development principles
