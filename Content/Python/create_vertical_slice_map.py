@@ -56,7 +56,10 @@ def build():
     spawn_mesh(cube, "Ger_Door_Blockout", (800, 0, 85), (0.12, 0.55, 0.85))
     spawn_mesh(cube, "Ger_Interior_Floor", (500, 0, 12), (3.0, 3.0, 0.08))
     spawn_mesh(cube, "Evidence_Table_Blockout", (450, -80, 62), (0.65, 0.45, 0.08))
-    spawn_mesh(cube, "Photograph_Clue_Blockout", (450, -80, 71), (0.22, 0.16, 0.015))
+    photo_marker = spawn_mesh(cube, "Photograph_Clue_Blockout", (450, -80, 71), (0.22, 0.16, 0.015))
+    photo_marker.get_component_by_class(unreal.StaticMeshComponent).set_collision_enabled(
+        unreal.CollisionEnabled.NO_COLLISION
+    )
 
     # Interactable photograph evidence and a battery pickup make the blockout playable.
     pickup_class = unreal.load_class(None, "/Script/Suuder.SuuderPickupActor")
