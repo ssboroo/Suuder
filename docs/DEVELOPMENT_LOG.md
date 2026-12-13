@@ -60,3 +60,22 @@ Run the latest repository validation, compile the C++ project in Unreal Engine 5
 - This is a scripted visual scare prototype, not a pursuing enemy or adaptive AI.
 - The silhouette currently uses an Unreal primitive mesh as a placeholder.
 - C++ compilation and in-editor trigger behavior still require Unreal Engine 5.6 validation.
+
+
+## 2026-12-13 — Chapter One playable systems pass
+
+### Added
+- Runtime Mongolian HUD and journal panel built with UMG in C++; flashlight battery and objective are visible during play.
+- Two-choice dialogue panel and keyboard choice bindings (1/2); the first ger encounter has authored Mongolian dialogue and branching responses/objectives.
+- Story choices, resolved beat IDs, and current objective are stored in the save game.
+- A stalker AI prototype uses pawn sight and hearing perception, then requests navigation movement toward the player or last heard location.
+- A low-frequency procedural wind ambience fallback plays at irregular intervals and emits a noise stimulus for the stalker.
+- The greybox generator now places the dialogue beat, stalker, NavMesh bounds volume, and ambient audio director.
+- Repository validation now checks all new systems and actor placements.
+
+### Not yet verified / production gaps
+- Unreal Engine 5.6 C++ compilation, UHT, editor execution, NavMesh generation, and packaged runtime remain unverified.
+- Stalker needs final skeletal mesh, animation, pathfinding tuning, search/retreat states, and player detection balancing.
+- Procedural wind is a placeholder; authored wind, footsteps, distant voices, object impacts, and final mix are still required.
+- The first dialogue encounter is a prototype two-choice beat; the full Chapter One quest chain, cinematics, voice acting, and consequences remain to be authored.
+- UMG layout is functional prototype styling, not final visual polish.
