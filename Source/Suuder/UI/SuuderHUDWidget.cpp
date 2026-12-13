@@ -69,6 +69,18 @@ void USuuderHUDWidget::ToggleJournal() {
     if (bJournalVisible) RefreshJournal();
 }
 
+void USuuderHUDWidget::ShowDialogue(const FText& Speaker, const FText& Dialogue, const FText& ChoiceOne, const FText& ChoiceTwo) {
+    bJournalVisible = true;
+    if (JournalPanel) JournalPanel->SetVisibility(ESlateVisibility::Visible);
+    if (JournalText) JournalText->SetText(FText::Format(FText::FromString(TEXT("{0}\n\n{1}\n\n{2}\n{3}")), Speaker, Dialogue, ChoiceOne, ChoiceTwo));
+}
+
+void USuuderHUDWidget::HideDialogue() {
+    bJournalVisible = false;
+    if (JournalPanel) JournalPanel->SetVisibility(ESlateVisibility::Collapsed);
+    RefreshJournal();
+}
+
 void USuuderHUDWidget::SetObjective(const FText& Objective) {
     if (ObjectiveText) ObjectiveText->SetText(FText::Format(FText::FromString(TEXT("ЗОРИЛГО  •  {0}")), Objective));
 }
