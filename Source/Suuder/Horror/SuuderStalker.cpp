@@ -1,9 +1,10 @@
 #include "Horror/SuuderStalker.h"
 #include "Perception/PawnSensingComponent.h"
 #include "AIController.h"
+#include "Components/StaticMeshComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "TimerManager.h"
-#include "Engine/World.h"
+#include "UObject/ConstructorHelpers.h"
 
 ASuuderStalker::ASuuderStalker() {
     PrimaryActorTick.bCanEverTick = false;
@@ -17,6 +18,22 @@ ASuuderStalker::ASuuderStalker() {
     Sensing->LOSHearingThreshold = 1100.0f;
     Sensing->bHearNoises = true;
     Sensing->bSeePawns = true;
+
+    ShadowBody = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("ShadowBody"));
+    ShadowBody->SetupAttachment(GetCapsuleComponent());
+    ShadowBody->SetRelativeLocation(FVector(0.0f, 0.0f, -8.0f));
+    ShadowBody->SetRelativeScale3D(FVector(0.42f, 0.42f, 1.65f));
+    ShadowBody->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    ShadowHead = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("ShadowHead"));
+    ShadowHead->SetupAttachment(GetCapsuleComponent());
+    ShadowHead->SetRelativeLocation(FVector(0.0f, 0.0f, 92.0f));
+    ShadowHead->SetRelativeScale3D(FVector(0.32f, 0.32f, 0.32f));
+    ShadowHead->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Cylinder(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Sphere(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+    if (Cylinder.Succeeded()) ShadowBody->SetStaticMesh(Cylinder.Object);
+    if (Sphere.Succeeded()) ShadowHead->SetStaticMesh(Sphere.Object);
 }
 
 void ASuuderStalker::BeginPlay() {
