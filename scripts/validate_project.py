@@ -48,17 +48,17 @@ if not {"PythonScriptPlugin", "EditorScriptingUtilities"}.issubset(plugin_names)
     fail("Unreal Editor Python plugins are not enabled")
 
 input_config = (ROOT / "Config/DefaultInput.ini").read_text(encoding="utf-8")
-for key in ("Key=W", "Key=A", "Key=S", "Key=D", "Key=MouseX", "Key=MouseY", "Key=F", "Key=E", "Key=F5", "Key=F9"):
+for key in ("Key=W", "Key=A", "Key=S", "Key=D", "Key=MouseX", "Key=MouseY", "Key=F", "Key=E", "Key=F5", "Key=F9", "Key=J"):
     if key not in input_config:
         fail(f"missing input mapping: {key}")
 
 character = (ROOT / "Source/Suuder/Player/SuuderCharacter.cpp").read_text(encoding="utf-8")
-for token in ("ToggleFlashlight", "BatterySeconds", "LineTraceSingleByChannel", "Execute_OnSuuderInteract", "USpotLightComponent", "SaveGameToSlot", "LoadGameFromSlot"):
+for token in ("ToggleFlashlight", "BatterySeconds", "LineTraceSingleByChannel", "Execute_OnSuuderInteract", "USpotLightComponent", "SaveGameToSlot", "LoadGameFromSlot", "CollectEvidence", "ShowJournal", "EvidenceJournalEntries"):
     if token not in character:
         fail(f"character implementation missing expected feature: {token}")
 
 pickup = (ROOT / "Source/Suuder/Interactables/SuuderPickupActor.cpp").read_text(encoding="utf-8")
-for token in ("AddBattery", "EvidenceTitle", "OnSuuderInteract_Implementation"):
+for token in ("AddBattery", "EvidenceTitle", "EvidenceId", "CollectEvidence", "OnSuuderInteract_Implementation"):
     if token not in pickup:
         fail(f"pickup implementation missing expected feature: {token}")
 
