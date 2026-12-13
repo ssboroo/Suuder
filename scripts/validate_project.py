@@ -60,12 +60,12 @@ if not {"PythonScriptPlugin", "EditorScriptingUtilities"}.issubset(plugin_names)
     fail("Unreal Editor Python plugins are not enabled")
 
 input_config = (ROOT / "Config/DefaultInput.ini").read_text(encoding="utf-8")
-for key in ("Key=W", "Key=A", "Key=S", "Key=D", "Key=MouseX", "Key=MouseY", "Key=F", "Key=E", "Key=F5", "Key=F9", "Key=J", "Key=One", "Key=Two"):
+for key in ("Key=W", "Key=A", "Key=S", "Key=D", "Key=MouseX", "Key=MouseY", "Key=F", "Key=LeftShift", "Key=E", "Key=F5", "Key=F9", "Key=J", "Key=One", "Key=Two"):
     if key not in input_config:
         fail(f"missing input mapping: {key}")
 
 character = (ROOT / "Source/Suuder/Player/SuuderCharacter.cpp").read_text(encoding="utf-8")
-for token in ("ToggleFlashlight", "BatterySeconds", "LineTraceSingleByChannel", "Execute_OnSuuderInteract", "USpotLightComponent", "SaveGameToSlot", "LoadGameFromSlot", "CollectEvidence", "ShowJournal", "EvidenceJournalEntries"):
+for token in ("ToggleFlashlight", "BatterySeconds", "LineTraceSingleByChannel", "Execute_OnSuuderInteract", "USpotLightComponent", "SaveGameToSlot", "LoadGameFromSlot", "CollectEvidence", "ShowJournal", "EvidenceJournalEntries", "StartSprint", "StopSprint", "EmitSprintNoise"):
     if token not in character:
         fail(f"character implementation missing expected feature: {token}")
 
