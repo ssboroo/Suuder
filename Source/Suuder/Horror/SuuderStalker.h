@@ -4,7 +4,7 @@
 #include "SuuderStalker.generated.h"
 
 class UPawnSensingComponent;
-class USkeletalMeshComponent;
+class UStaticMeshComponent;
 
 UCLASS()
 class SUUDER_API ASuuderStalker : public ACharacter {
@@ -15,6 +15,10 @@ protected:
     virtual void BeginPlay() override;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Suuder|AI")
     TObjectPtr<UPawnSensingComponent> Sensing;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Suuder|AI")
+    TObjectPtr<UStaticMeshComponent> ShadowBody;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Suuder|AI")
+    TObjectPtr<UStaticMeshComponent> ShadowHead;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Suuder|AI")
     float LoseInterestAfterSeconds = 8.0f;
     UFUNCTION()
