@@ -23,7 +23,7 @@ public:
     TArray<FText> EvidenceJournalEntries;
 
     UPROPERTY(VisibleAnywhere, Category="Suuder|Save", SaveGame)
-    FName CurrentObjective = NAME_None;
+    FText CurrentObjective = FText::FromString(TEXT("Замын төгсгөлд буй гэрт хүр."));
 
     UPROPERTY(VisibleAnywhere, Category="Suuder|Save", SaveGame)
     TArray<FName> ResolvedStoryBeatIds;
