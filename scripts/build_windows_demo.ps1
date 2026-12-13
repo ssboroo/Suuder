@@ -29,7 +29,7 @@ try {
     if ($GenerateMap) {
         Write-Host "==> Generating L_SnowRoad with the Unreal Python plugin"
         $PythonScript = Join-Path $ProjectRoot "Content\Python\create_vertical_slice_map.py"
-        & $EditorCmd $ProjectFile "-run=pythonscript" "-script=$PythonScript" "-unattended" "-nop4" "-nosplash" "-NullRHI" "-log"
+        & $EditorCmd $ProjectFile "-run=pythonscript" "-script=$PythonScript" "-unattended" "-nop4" "-nosplash" "-NullRHI" "-ScriptErrorsAreFatal" "-stdout" "-FullStdOutLogOutput" "-log"
         if ($LASTEXITCODE -ne 0) { throw "Greybox map generation failed: $LASTEXITCODE" }
     }
 
