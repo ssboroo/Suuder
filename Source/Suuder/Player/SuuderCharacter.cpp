@@ -1,7 +1,7 @@
 #include "Player/SuuderCharacter.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
-#include "Components/PointLightComponent.h"
+#include "Components/SpotLightComponent.h"
 #include "Engine/World.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Interaction/SuuderInteractable.h"
@@ -18,12 +18,13 @@ ASuuderCharacter::ASuuderCharacter() {
     FirstPersonCamera->bUsePawnControlRotation = true;
     FirstPersonCamera->FieldOfView = 90.0f;
 
-    Flashlight = CreateDefaultSubobject<UPointLightComponent>(TEXT("Flashlight"));
+    Flashlight = CreateDefaultSubobject<USpotLightComponent>(TEXT("Flashlight"));
     Flashlight->SetupAttachment(FirstPersonCamera);
-    Flashlight->SetRelativeLocation(FVector(35.0f, 8.0f, -8.0f));
-    Flashlight->SetIntensity(6500.0f);
-    Flashlight->SetAttenuationRadius(1800.0f);
-    Flashlight->SetSourceRadius(8.0f);
+    Flashlight->SetRelativeLocation(FVector(28.0f, 8.0f, -8.0f));
+    Flashlight->SetIntensity(8500.0f);
+    Flashlight->SetAttenuationRadius(2200.0f);
+    Flashlight->SetInnerConeAngle(18.0f);
+    Flashlight->SetOuterConeAngle(32.0f);
     Flashlight->SetVisibility(false);
 }
 void ASuuderCharacter::BeginPlay() {
