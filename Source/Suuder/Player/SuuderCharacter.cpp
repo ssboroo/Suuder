@@ -209,5 +209,7 @@ void ASuuderCharacter::StopSprint() {
 }
 
 void ASuuderCharacter::EmitSprintNoise() {
-    MakeNoise(0.85f, this, GetActorLocation());
+    if (GetVelocity().Size2D() > 35.0f) {
+        MakeNoise(0.85f, this, GetActorLocation());
+    }
 }
