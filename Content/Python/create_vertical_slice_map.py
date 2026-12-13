@@ -65,6 +65,15 @@ def build():
     unreal.EditorLevelLibrary.spawn_actor_from_class(
         unreal.PlayerStart, unreal.Vector(-3000, 0, 120), unreal.Rotator(0, 0, 0)
     )
+    # First scripted scare: the apparition reveals briefly as the player approaches the ger.
+    shadow_class = unreal.load_class(None, "/Script/Suuder.SuuderShadowEvent")
+    if not shadow_class:
+        raise RuntimeError("SuuderShadowEvent class unavailable; compile the C++ project first")
+    shadow_event = unreal.EditorLevelLibrary.spawn_actor_from_class(
+        shadow_class, unreal.Vector(-850, 0, 90), unreal.Rotator(0, 0, 0)
+    )
+    shadow_event.set_actor_label("HorrorEvent_FirstRoadApparition")
+
     spawn_light("Ger_Warm_Light_Blockout", (500, 0, 170), 900.0, (1.0, 0.58, 0.28), 650.0)
     spawn_light("Road_Cold_Light_Blockout", (-1700, 0, 300), 1200.0, (0.48, 0.62, 1.0), 1800.0)
 
