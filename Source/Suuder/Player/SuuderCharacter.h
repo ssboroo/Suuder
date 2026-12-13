@@ -22,6 +22,9 @@ public:
     UFUNCTION(BlueprintCallable, Category="Suuder|Equipment")
     void AddBattery(float Seconds);
 
+    UFUNCTION(BlueprintCallable, Category="Suuder|Journal")
+    void CollectEvidence(FName EvidenceId, const FText& Title, const FText& Description);
+
 protected:
     virtual void BeginPlay() override;
     virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
@@ -29,6 +32,7 @@ protected:
     void MoveRight(float Value);
     void ToggleFlashlight();
     void Interact();
+    void ShowJournal();
     void SaveProgress();
     void LoadProgress();
 
@@ -43,6 +47,12 @@ protected:
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Suuder|Interaction", meta=(ClampMin="50.0"))
     float InteractionDistance = 250.0f;
+
+    UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category="Suuder|Journal")
+    TArray<FName> CollectedEvidenceIds;
+
+    UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category="Suuder|Journal")
+    TArray<FText> EvidenceJournalEntries;
 
     float BatterySeconds = 420.0f;
     bool bFlashlightOn = false;
