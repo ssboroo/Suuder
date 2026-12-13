@@ -70,6 +70,8 @@ void ASuuderCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
     PlayerInputComponent->BindAxis(TEXT("Turn"), this, &APawn::AddControllerYawInput);
     PlayerInputComponent->BindAxis(TEXT("LookUp"), this, &APawn::AddControllerPitchInput);
     PlayerInputComponent->BindAction(TEXT("ToggleFlashlight"), IE_Pressed, this, &ASuuderCharacter::ToggleFlashlight);
+    PlayerInputComponent->BindAction(TEXT("Sprint"), IE_Pressed, this, &ASuuderCharacter::StartSprint);
+    PlayerInputComponent->BindAction(TEXT("Sprint"), IE_Released, this, &ASuuderCharacter::StopSprint);
     PlayerInputComponent->BindAction(TEXT("Interact"), IE_Pressed, this, &ASuuderCharacter::Interact);
     PlayerInputComponent->BindAction(TEXT("OpenJournal"), IE_Pressed, this, &ASuuderCharacter::ShowJournal);
     PlayerInputComponent->BindAction(TEXT("StoryChoiceOne"), IE_Pressed, this, &ASuuderCharacter::ChooseStoryOptionOne);
@@ -180,4 +182,17 @@ float ASuuderCharacter::GetBatteryFraction() const {
 }
 void ASuuderCharacter::AddBattery(float Seconds) {
     BatterySeconds = FMath::Clamp(BatterySeconds + FMath::Max(0.0f, Seconds), 0.0f, MaxBatterySeconds);
+}
+void ASuuderCharacter::StartSprint() {
+    GetCharacterMovement()->MaxWalkSpeed = 430.0f;
+    GetWorldTimerManager().SetTimer(SprintNoiseTimer, this, &ASuuderCharacter::EmitSprintNoise, 0.72f, true, 0.0f);
+}
+
+void ASuuderCharacter::StopSprint() {
+    GetCharacterMovement()->MaxWalkSpeed = 260.0f;
+    GetWorldTimerManager().ClearTimer(SprintNoiseTimer);
+}
+
+void ASuuderCharacter::EmitSprintNoise() {
+    MakeNoise(0.85f, this, GetActorLocation());
 }
