@@ -56,7 +56,30 @@ def build():
     spawn_mesh(cube, "Ger_Door_Blockout", (800, 0, 85), (0.12, 0.55, 0.85))
     spawn_mesh(cube, "Ger_Interior_Floor", (500, 0, 12), (3.0, 3.0, 0.08))
     spawn_mesh(cube, "Evidence_Table_Blockout", (450, -80, 62), (0.65, 0.45, 0.08))
-    spawn_mesh(cube, "Photograph_Clue_Blockout", (450, -80, 71), (0.22, 0.16, 0.015))
+    photo_marker = spawn_mesh(cube, "Photograph_Clue_Blockout", (450, -80, 71), (0.22, 0.16, 0.015))
+    photo_marker.get_component_by_class(unreal.StaticMeshComponent).set_collision_enabled(
+        unreal.CollisionEnabled.NO_COLLISION
+    )
+
+    # Interactable photograph evidence and a battery pickup make the blockout playable.
+    pickup_class = unreal.load_class(None, "/Script/Suuder.SuuderPickupActor")
+    if not pickup_class:
+        raise RuntimeError("SuuderPickupActor class unavailable; compile the C++ project first")
+    photograph = unreal.EditorLevelLibrary.spawn_actor_from_class(
+        pickup_class, unreal.Vector(450, -80, 88), unreal.Rotator(0, 0, 0)
+    )
+    photograph.set_actor_label("CH01_Evidence_FamilyPhotograph")
+    photograph.set_editor_property("pickup_type", unreal.SuuderPickupType.EVIDENCE)
+    photograph.set_editor_property("evidence_id", "CH01_FAMILY_PHOTOGRAPH")
+    photograph.set_editor_property("evidence_title", unreal.Text("Гэр бүлийн хуучин зураг"))
+    photograph.set_editor_property("evidence_text", unreal.Text("Зураг дээрх хүн чамтай адилхан хувцастай. Гэвч энэ зураг 1998 оноос өмнөх бололтой."))
+
+    battery = unreal.EditorLevelLibrary.spawn_actor_from_class(
+        pickup_class, unreal.Vector(-1450, 160, 45), unreal.Rotator(0, 0, 0)
+    )
+    battery.set_actor_label("CH01_Pickup_FlashlightBattery")
+    battery.set_editor_property("pickup_type", unreal.SuuderPickupType.BATTERY)
+    battery.set_editor_property("battery_restore_seconds", 150.0)
 
     # Distant human-shaped silhouette is a composition marker, not an AI enemy.
     spawn_mesh(cylinder, "Distant_Figure_Body_Blockout", (2400, 900, 95), (0.22, 0.22, 0.95))

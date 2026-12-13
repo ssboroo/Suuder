@@ -43,9 +43,27 @@ ASuuderCharacter::ASuuderCharacter() {
 void ASuuderCharacter::BeginPlay() {
     Super::BeginPlay();
     BatterySeconds = MaxBatterySeconds;
-    if (APlayerController* PC = Cast<APlayerController>(GetController())) {
-        HUDWidget = CreateWidget<USuuderHUDWidget>(PC, USuuderHUDWidget::StaticClass());
-        if (HUDWidget) HUDWidget->AddToViewport(20);
+    InitializeHUD();
+}
+
+void ASuuderCharacter::PossessedBy(AController* NewController) {
+    Super::PossessedBy(NewController);
+    InitializeHUD();
+}
+
+void ASuuderCharacter::OnRep_Controller() {
+    Super::OnRep_Controller();
+    InitializeHUD();
+}
+
+void ASuuderCharacter::InitializeHUD() {
+    if (HUDWidget || !IsLocallyControlled()) return;
+    APlayerController* PC = Cast<APlayerController>(GetController());
+    if (!PC || !PC->IsLocalController()) return;
+    HUDWidget = CreateWidget<USuuderHUDWidget>(PC, USuuderHUDWidget::StaticClass());
+    if (HUDWidget) {
+        HUDWidget->AddToViewport(20);
+        HUDWidget->SetObjective(CurrentObjective);
     }
 }
 
@@ -67,6 +85,8 @@ void ASuuderCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
     PlayerInputComponent->BindAxis(TEXT("Turn"), this, &APawn::AddControllerYawInput);
     PlayerInputComponent->BindAxis(TEXT("LookUp"), this, &APawn::AddControllerPitchInput);
     PlayerInputComponent->BindAction(TEXT("ToggleFlashlight"), IE_Pressed, this, &ASuuderCharacter::ToggleFlashlight);
+    PlayerInputComponent->BindAction(TEXT("Sprint"), IE_Pressed, this, &ASuuderCharacter::StartSprint);
+    PlayerInputComponent->BindAction(TEXT("Sprint"), IE_Released, this, &ASuuderCharacter::StopSprint);
     PlayerInputComponent->BindAction(TEXT("Interact"), IE_Pressed, this, &ASuuderCharacter::Interact);
     PlayerInputComponent->BindAction(TEXT("OpenJournal"), IE_Pressed, this, &ASuuderCharacter::ShowJournal);
     PlayerInputComponent->BindAction(TEXT("StoryChoiceOne"), IE_Pressed, this, &ASuuderCharacter::ChooseStoryOptionOne);
@@ -130,6 +150,9 @@ void ASuuderCharacter::CollectEvidence(FName EvidenceId, const FText& Title, con
     if (EvidenceId.IsNone() || CollectedEvidenceIds.Contains(EvidenceId)) return;
     CollectedEvidenceIds.Add(EvidenceId);
     EvidenceJournalEntries.Add(FText::Format(FText::FromString(TEXT("{0}: {1}")), Title, Description));
+    if (EvidenceId == FName(TEXT("CH01_FAMILY_PHOTOGRAPH"))) {
+        SetCurrentObjective(FText::FromString(TEXT("Гэрийн гаднах мөрийг шалга.")));
+    }
     if (GEngine) {
         GEngine->AddOnScreenDebugMessage(-1, 4.0f, FColor::Cyan,
             FText::Format(FText::FromString(TEXT("Тэмдэглэлд нэмэгдлээ: {0}")), Title).ToString());
@@ -174,4 +197,19 @@ float ASuuderCharacter::GetBatteryFraction() const {
 }
 void ASuuderCharacter::AddBattery(float Seconds) {
     BatterySeconds = FMath::Clamp(BatterySeconds + FMath::Max(0.0f, Seconds), 0.0f, MaxBatterySeconds);
+}
+void ASuuderCharacter::StartSprint() {
+    GetCharacterMovement()->MaxWalkSpeed = 430.0f;
+    GetWorldTimerManager().SetTimer(SprintNoiseTimer, this, &ASuuderCharacter::EmitSprintNoise, 0.72f, true, 0.0f);
+}
+
+void ASuuderCharacter::StopSprint() {
+    GetCharacterMovement()->MaxWalkSpeed = 260.0f;
+    GetWorldTimerManager().ClearTimer(SprintNoiseTimer);
+}
+
+void ASuuderCharacter::EmitSprintNoise() {
+    if (GetVelocity().Size2D() > 35.0f) {
+        MakeNoise(0.85f, this, GetActorLocation());
+    }
 }

@@ -1,6 +1,7 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
+#include "TimerManager.h"
 #include "SuuderCharacter.generated.h"
 
 class UCameraComponent;
@@ -36,6 +37,9 @@ public:
 
 protected:
     virtual void BeginPlay() override;
+    virtual void PossessedBy(AController* NewController) override;
+    virtual void OnRep_Controller() override;
+    void InitializeHUD();
     virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
     void MoveForward(float Value);
     void MoveRight(float Value);
@@ -44,6 +48,9 @@ protected:
     void ShowJournal();
     void ChooseStoryOptionOne();
     void ChooseStoryOptionTwo();
+    void StartSprint();
+    void StopSprint();
+    void EmitSprintNoise();
     void SaveProgress();
     void LoadProgress();
 
@@ -79,6 +86,7 @@ protected:
     UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category="Suuder|Journal")
     TArray<FText> EvidenceJournalEntries;
 
+    FTimerHandle SprintNoiseTimer;
     float BatterySeconds = 420.0f;
     bool bFlashlightOn = false;
 };

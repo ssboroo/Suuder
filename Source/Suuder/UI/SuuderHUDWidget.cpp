@@ -14,7 +14,7 @@ void USuuderHUDWidget::NativeConstruct() {
     WidgetTree->RootWidget = Canvas;
 
     StatusText = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("Status"));
-    StatusText->SetText(FText::FromString(TEXT("ГАР ЧИЙДЭН  100%  |  J — ТЭМДЭГЛЭЛ")));
+    StatusText->SetText(FText::FromString(TEXT("ГАР ЧИЙДЭН  100%  |  SHIFT — ГҮЙХ  |  J — ТЭМДЭГЛЭЛ")));
     StatusText->SetColorAndOpacity(FSlateColor(FLinearColor(0.82f, 0.88f, 0.92f, 0.95f)));
     if (UCanvasPanelSlot* Slot = Canvas->AddChildToCanvas(StatusText)) {
         Slot->SetAnchors(FAnchors(0.0f, 1.0f, 0.0f, 1.0f));
@@ -58,7 +58,7 @@ void USuuderHUDWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaTime
     if (CachedPlayer.IsValid() && StatusText && !bJournalVisible) {
         const int32 Percent = FMath::RoundToInt(CachedPlayer->GetBatteryFraction() * 100.0f);
         StatusText->SetText(FText::Format(
-            FText::FromString(TEXT("ГАР ЧИЙДЭН  {0}%    •    E — АВАХ    •    J — ТЭМДЭГЛЭЛ")),
+            FText::FromString(TEXT("ГАР ЧИЙДЭН  {0}%    •    E — АВАХ    •    SHIFT — ГҮЙХ    •    J — ТЭМДЭГЛЭЛ")),
             FText::AsNumber(Percent)));
     }
 }

@@ -2,7 +2,7 @@ name: Validate project scaffold
 
 on:
   push:
-    branches: [main, "work/**"]
+    branches: [main, "work/**", "demo/**"]
   pull_request:
     branches: [main]
   workflow_dispatch:

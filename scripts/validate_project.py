@@ -30,7 +30,10 @@ REQUIRED = [
     "Source/Suuder/Game/SuuderGameMode.h",
     "Source/Suuder/Game/SuuderGameMode.cpp",
     "Config/DefaultInput.ini",
+    "Config/DefaultEngine.ini",
     "Content/Python/create_vertical_slice_map.py",
+    "scripts/build_windows_demo.ps1",
+    ".github/workflows/windows-demo.yml",
     "docs/STORY_BIBLE.md",
     "docs/VERTICAL_SLICE.md",
 ]
@@ -48,6 +51,10 @@ try:
 except (OSError, json.JSONDecodeError) as exc:
     fail(f"invalid Suuder.uproject: {exc}")
 
+engine_config = (ROOT / "Config/DefaultEngine.ini").read_text(encoding="utf-8")
+if "GameDefaultMap=/Game/Maps/L_SnowRoad" not in engine_config:
+    fail("chapter one greybox is not configured as the game default map")
+
 if project.get("FileVersion") != 3:
     fail("unexpected Unreal project descriptor FileVersion")
 if not any(module.get("Name") == "Suuder" for module in project.get("Modules", [])):
@@ -58,12 +65,12 @@ if not {"PythonScriptPlugin", "EditorScriptingUtilities"}.issubset(plugin_names)
     fail("Unreal Editor Python plugins are not enabled")
 
 input_config = (ROOT / "Config/DefaultInput.ini").read_text(encoding="utf-8")
-for key in ("Key=W", "Key=A", "Key=S", "Key=D", "Key=MouseX", "Key=MouseY", "Key=F", "Key=E", "Key=F5", "Key=F9", "Key=J", "Key=One", "Key=Two"):
+for key in ("Key=W", "Key=A", "Key=S", "Key=D", "Key=MouseX", "Key=MouseY", "Key=F", "Key=LeftShift", "Key=E", "Key=F5", "Key=F9", "Key=J", "Key=One", "Key=Two"):
     if key not in input_config:
         fail(f"missing input mapping: {key}")
 
 character = (ROOT / "Source/Suuder/Player/SuuderCharacter.cpp").read_text(encoding="utf-8")
-for token in ("ToggleFlashlight", "BatterySeconds", "LineTraceSingleByChannel", "Execute_OnSuuderInteract", "USpotLightComponent", "SaveGameToSlot", "LoadGameFromSlot", "CollectEvidence", "ShowJournal", "EvidenceJournalEntries"):
+for token in ("InitializeHUD", "PossessedBy", "OnRep_Controller", "ToggleFlashlight", "BatterySeconds", "LineTraceSingleByChannel", "Execute_OnSuuderInteract", "USpotLightComponent", "SaveGameToSlot", "LoadGameFromSlot", "CollectEvidence", "ShowJournal", "EvidenceJournalEntries", "StartSprint", "StopSprint", "EmitSprintNoise"):
     if token not in character:
         fail(f"character implementation missing expected feature: {token}")
 
@@ -101,7 +108,7 @@ map_script = ROOT / "Content/Python/create_vertical_slice_map.py"
 try:
     map_source = map_script.read_text(encoding="utf-8")
     compile(map_source, str(map_script), "exec")
-    for actor_class in ("SuuderShadowEvent", "SuuderStoryBeat", "SuuderStalker", "SuuderAmbientDirector", "NavMeshBoundsVolume"):
+    for actor_class in ("SuuderShadowEvent", "SuuderStoryBeat", "SuuderStalker", "SuuderAmbientDirector", "SuuderPickupActor", "NavMeshBoundsVolume"):
         if actor_class not in map_source:
             fail(f"greybox map does not place required chapter-one actor: {actor_class}")
 except SyntaxError as exc:
