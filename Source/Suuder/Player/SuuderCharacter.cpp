@@ -57,6 +57,7 @@ void ASuuderCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
     PlayerInputComponent->BindAxis(TEXT("LookUp"), this, &APawn::AddControllerPitchInput);
     PlayerInputComponent->BindAction(TEXT("ToggleFlashlight"), IE_Pressed, this, &ASuuderCharacter::ToggleFlashlight);
     PlayerInputComponent->BindAction(TEXT("Interact"), IE_Pressed, this, &ASuuderCharacter::Interact);
+    PlayerInputComponent->BindAction(TEXT("OpenJournal"), IE_Pressed, this, &ASuuderCharacter::ShowJournal);
     PlayerInputComponent->BindAction(TEXT("SaveProgress"), IE_Pressed, this, &ASuuderCharacter::SaveProgress);
     PlayerInputComponent->BindAction(TEXT("LoadProgress"), IE_Pressed, this, &ASuuderCharacter::LoadProgress);
 }
@@ -83,6 +84,34 @@ void ASuuderCharacter::Interact() {
         }
     }
 }
+void ASuuderCharacter::ShowJournal() {
+    if (GEngine) {
+        if (EvidenceJournalEntries.IsEmpty()) {
+            GEngine->AddOnScreenDebugMessage(-1, 3.0f, FColor::Silver, TEXT("Тэмдэглэлийн дэвтэр хоосон байна"));
+            return;
+        }
+        GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Cyan, TEXT("ОЛДСОН НОТЛОХ БАРИМТ"));
+        for (int32 Index = 0; Index < EvidenceJournalEntries.Num(); ++Index) {
+            GEngine->AddOnScreenDebugMessage(-1, 8.0f, FColor::White,
+                FString::Printf(TEXT("%02d. %s"), Index + 1, *EvidenceJournalEntries[Index].ToString()));
+        }
+    }
+}
+
+void ASuuderCharacter::CollectEvidence(FName EvidenceId, const FText& Title, const FText& Description) {
+    if (EvidenceId.IsNone() || CollectedEvidenceIds.Contains(EvidenceId)) return;
+    CollectedEvidenceIds.Add(EvidenceId);
+    EvidenceJournalEntries.Add(FText::Format(
+        FText::FromString(TEXT("{0}: {1}")),
+        Title,
+        Description
+    ));
+    if (GEngine) {
+        GEngine->AddOnScreenDebugMessage(-1, 4.0f, FColor::Cyan,
+            FText::Format(FText::FromString(TEXT("Тэмдэглэлд нэмэгдлээ: {0}")), Title).ToString());
+    }
+}
+
 void ASuuderCharacter::SaveProgress() {
     USuuderSaveGame* SaveData = Cast<USuuderSaveGame>(
         UGameplayStatics::CreateSaveGameObject(USuuderSaveGame::StaticClass())
@@ -92,6 +121,8 @@ void ASuuderCharacter::SaveProgress() {
     SaveData->PlayerTransform = GetActorTransform();
     SaveData->BatterySeconds = BatterySeconds;
     SaveData->bFlashlightOn = bFlashlightOn;
+    SaveData->CollectedEvidenceIds = CollectedEvidenceIds;
+    SaveData->EvidenceJournalEntries = EvidenceJournalEntries;
 
     if (UGameplayStatics::SaveGameToSlot(SaveData, SuuderSaveSlot, SuuderSaveUserIndex)) {
         if (GEngine) GEngine->AddOnScreenDebugMessage(-1, 2.0f, FColor::Green, TEXT("Тоглоом хадгалагдлаа"));
@@ -111,6 +142,8 @@ void ASuuderCharacter::LoadProgress() {
     SetActorTransform(SaveData->PlayerTransform, false, nullptr, ETeleportType::TeleportPhysics);
     BatterySeconds = FMath::Clamp(SaveData->BatterySeconds, 0.0f, MaxBatterySeconds);
     bFlashlightOn = SaveData->bFlashlightOn && BatterySeconds > 0.0f;
+    CollectedEvidenceIds = SaveData->CollectedEvidenceIds;
+    EvidenceJournalEntries = SaveData->EvidenceJournalEntries;
     Flashlight->SetVisibility(bFlashlightOn);
     if (GEngine) GEngine->AddOnScreenDebugMessage(-1, 2.0f, FColor::Green, TEXT("Тоглоом ачааллаа"));
 }
