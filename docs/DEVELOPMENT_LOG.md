@@ -1,19 +1,20 @@
 # Development Log
 
-## 2026-12-13 — Foundation and first gameplay code
+## 2026-12-13 — Foundation and first gameplay systems
 
 ### Added
-- Project overview, production scope, story bible, eight-chapter outline, character canon, twist, and four planned endings.
+- Project overview, production scope, story bible, eight-chapter outline, character canon, central twist, and four planned endings.
 - Game design document, vertical-slice specification, technical plan, and content/cultural guide.
 - Unreal Engine 5.6 project descriptor, C++ runtime module, game target, editor target, and default game mode.
 - First-person character with WASD movement, mouse look, cone flashlight, seven-minute prototype battery, and battery recharge method.
-- Typed Blueprint interaction interface and a reusable pickup actor supporting battery pickups and inspectable evidence text.
+- Typed Blueprint interaction interface and reusable pickup actor for battery pickups and evidence text.
+- Quick save/load source for player transform, battery, and flashlight state; F5 saves and F9 loads.
 - Unreal Editor Python tooling and a script that generates the first snow-road / ger greybox level with PlayerStart, fog, lights, clue props, and a distant silhouette marker.
 - Repository validation script and GitHub Actions workflow.
 
 ### CI status
-- GitHub Actions scaffold validation has completed successfully on earlier commits.
-- The latest source and validation changes still require a fresh workflow result.
+- GitHub Actions scaffold validation has passed on the current foundation commits.
+- These checks validate repository structure and syntax only; they are not Unreal compilation.
 
 ### Not yet verified
 - Unreal Editor project opening.
@@ -26,7 +27,8 @@
 - The greybox generator uses engine primitive meshes and is not final art.
 - Pickup actor code exists, but pickup instances are not yet placed in the generated map.
 - Evidence text currently uses an on-screen debug message; a proper journal and subtitle UI remain.
-- The shadow event, save/load, objective UI, and final audio/visual assets remain to be implemented.
+- Quick save/load does not yet persist collected evidence or objective state.
+- The shadow event, objective UI, and final audio/visual assets remain to be implemented.
 
 ### Next milestone
 Run the latest repository validation, compile the C++ project in Unreal Engine 5.6 on Windows, generate the greybox level, place and configure the battery/evidence actors, then implement the first scripted shadow event.
