@@ -17,6 +17,8 @@ REQUIRED = [
     "Source/Suuder/Interactables/SuuderPickupActor.cpp",
     "Source/Suuder/Save/SuuderSaveGame.h",
     "Source/Suuder/Save/SuuderSaveGame.cpp",
+    "Source/Suuder/Horror/SuuderShadowEvent.h",
+    "Source/Suuder/Horror/SuuderShadowEvent.cpp",
     "Source/Suuder/Game/SuuderGameMode.h",
     "Source/Suuder/Game/SuuderGameMode.cpp",
     "Config/DefaultInput.ini",
@@ -62,9 +64,17 @@ for token in ("AddBattery", "EvidenceTitle", "EvidenceId", "CollectEvidence", "O
     if token not in pickup:
         fail(f"pickup implementation missing expected feature: {token}")
 
+shadow_event = (ROOT / "Source/Suuder/Horror/SuuderShadowEvent.cpp").read_text(encoding="utf-8")
+for token in ("OnComponentBeginOverlap", "RevealDuration", "SetHiddenInGame", "Conceal"):
+    if token not in shadow_event:
+        fail(f"shadow event implementation missing expected feature: {token}")
+
 map_script = ROOT / "Content/Python/create_vertical_slice_map.py"
 try:
-    compile(map_script.read_text(encoding="utf-8"), str(map_script), "exec")
+    map_source = map_script.read_text(encoding="utf-8")
+    compile(map_source, str(map_script), "exec")
+    if "SuuderShadowEvent" not in map_source:
+        fail("greybox map does not place the first shadow event")
 except SyntaxError as exc:
     fail(f"Unreal map generator has a Python syntax error: {exc}")
 
