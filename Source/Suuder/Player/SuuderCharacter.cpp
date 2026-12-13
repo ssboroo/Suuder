@@ -4,6 +4,7 @@
 #include "Components/PointLightComponent.h"
 #include "Engine/World.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "Interaction/SuuderInteractable.h"
 
 ASuuderCharacter::ASuuderCharacter() {
     PrimaryActorTick.bCanEverTick = true;
@@ -66,8 +67,8 @@ void ASuuderCharacter::Interact() {
     FHitResult Hit;
     FCollisionQueryParams Params(SCENE_QUERY_STAT(SuuderInteract), false, this);
     if (GetWorld()->LineTraceSingleByChannel(Hit, Start, End, ECC_Visibility, Params)) {
-        if (AActor* HitActor = Hit.GetActor()) {
-            HitActor->CallFunctionByNameWithArguments(TEXT("OnSuuderInteract"), *GLog, nullptr, true);
+        if (AActor* HitActor = Hit.GetActor(); HitActor && HitActor->GetClass()->ImplementsInterface(USuuderInteractable::StaticClass())) {
+            ISuuderInteractable::Execute_OnSuuderInteract(HitActor, this);
         }
     }
 }
