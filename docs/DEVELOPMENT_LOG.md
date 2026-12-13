@@ -32,3 +32,18 @@
 
 ### Next milestone
 Run the latest repository validation, compile the C++ project in Unreal Engine 5.6 on Windows, generate the greybox level, place and configure the battery/evidence actors, then implement the first scripted shadow event.
+
+
+## 2026-12-13 — Evidence journal and persistence
+
+### Added
+- Evidence pickups now carry a stable EvidenceId and register with the player instead of only printing transient debug text.
+- Duplicate evidence IDs are ignored by the player journal.
+- Press J to review collected evidence entries in the prototype journal.
+- F5/F9 save and restore collected evidence IDs and journal text together with player transform and flashlight battery state.
+- Added repository validation for the journal implementation and J input mapping.
+
+### Not yet verified
+- Unreal Engine 5.6 C++ compilation and in-editor interaction remain unverified in this environment.
+- The journal is a functional prototype using on-screen messages, not the final UMG visual interface.
+- Evidence pickup actors still need placement and per-instance EvidenceId/title/description configuration in the map.
