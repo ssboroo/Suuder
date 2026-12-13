@@ -15,6 +15,8 @@ REQUIRED = [
     "Source/Suuder/Interaction/SuuderInteractable.h",
     "Source/Suuder/Interactables/SuuderPickupActor.h",
     "Source/Suuder/Interactables/SuuderPickupActor.cpp",
+    "Source/Suuder/Save/SuuderSaveGame.h",
+    "Source/Suuder/Save/SuuderSaveGame.cpp",
     "Source/Suuder/Game/SuuderGameMode.h",
     "Source/Suuder/Game/SuuderGameMode.cpp",
     "Config/DefaultInput.ini",
@@ -46,18 +48,18 @@ if not {"PythonScriptPlugin", "EditorScriptingUtilities"}.issubset(plugin_names)
     fail("Unreal Editor Python plugins are not enabled")
 
 input_config = (ROOT / "Config/DefaultInput.ini").read_text(encoding="utf-8")
-for key in ("Key=W", "Key=A", "Key=S", "Key=D", "Key=MouseX", "Key=MouseY", "Key=F", "Key=E"):
+for key in ("Key=W", "Key=A", "Key=S", "Key=D", "Key=MouseX", "Key=MouseY", "Key=F", "Key=E", "Key=F5", "Key=F9"):
     if key not in input_config:
         fail(f"missing input mapping: {key}")
 
 character = (ROOT / "Source/Suuder/Player/SuuderCharacter.cpp").read_text(encoding="utf-8")
-for token in ("ToggleFlashlight", "BatterySeconds", "LineTraceSingleByChannel", "Execute_OnSuuderInteract", "USpotLightComponent"):
+for token in ("ToggleFlashlight", "BatterySeconds", "LineTraceSingleByChannel", "Execute_OnSuuderInteract", "USpotLightComponent", "SaveGameToSlot", "LoadGameFromSlot"):
     if token not in character:
         fail(f"character implementation missing expected feature: {token}")
 
 pickup = (ROOT / "Source/Suuder/Interactables/SuuderPickupActor.cpp").read_text(encoding="utf-8")
-for token in ("AddBattery", "EvidenceTitle", "Execute_OnSuuderInteract"):
-    if token not in pickup and token != "Execute_OnSuuderInteract":
+for token in ("AddBattery", "EvidenceTitle", "OnSuuderInteract_Implementation"):
+    if token not in pickup:
         fail(f"pickup implementation missing expected feature: {token}")
 
 map_script = ROOT / "Content/Python/create_vertical_slice_map.py"
@@ -66,5 +68,5 @@ try:
 except SyntaxError as exc:
     fail(f"Unreal map generator has a Python syntax error: {exc}")
 
-print(f"PASS: project descriptor, {len(REQUIRED)} required files, plugins, inputs, source markers, and map-script syntax validated.")
+print(f"PASS: project descriptor, {len(REQUIRED)} required files, plugins, inputs, gameplay source markers, and map-script syntax validated.")
 print("NOTE: Unreal compilation, editor execution, packaging, and runtime tests require the Unreal Engine toolchain.")
