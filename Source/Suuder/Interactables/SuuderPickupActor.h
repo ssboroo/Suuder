@@ -17,7 +17,6 @@ class SUUDER_API ASuuderPickupActor : public AActor, public ISuuderInteractable 
     GENERATED_BODY()
 public:
     ASuuderPickupActor();
-
     virtual void OnSuuderInteract_Implementation(AActor* Interactor) override;
 
 protected:
@@ -31,10 +30,10 @@ protected:
     float BatteryRestoreSeconds = 120.0f;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Suuder|Evidence")
-    FText EvidenceTitle = FText::FromString(TEXT("Unknown evidence"));
+    FText EvidenceTitle;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Suuder|Evidence", meta=(MultiLine="true"))
-    FText EvidenceText = FText::FromString(TEXT("There is something written here."));
+    FText EvidenceText;
 
     bool bConsumed = false;
 };
