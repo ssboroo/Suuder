@@ -20,5 +20,8 @@ public:
     TArray<FName> CollectedEvidenceIds;
 
     UPROPERTY(VisibleAnywhere, Category="Suuder|Save", SaveGame)
+    TArray<FText> EvidenceJournalEntries;
+
+    UPROPERTY(VisibleAnywhere, Category="Suuder|Save", SaveGame)
     FName CurrentObjective = NAME_None;
 };
