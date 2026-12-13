@@ -133,6 +133,9 @@ void ASuuderCharacter::CollectEvidence(FName EvidenceId, const FText& Title, con
     if (EvidenceId.IsNone() || CollectedEvidenceIds.Contains(EvidenceId)) return;
     CollectedEvidenceIds.Add(EvidenceId);
     EvidenceJournalEntries.Add(FText::Format(FText::FromString(TEXT("{0}: {1}")), Title, Description));
+    if (EvidenceId == FName(TEXT("CH01_FAMILY_PHOTOGRAPH"))) {
+        SetCurrentObjective(FText::FromString(TEXT("Гэрийн гаднах мөрийг шалга.")));
+    }
     if (GEngine) {
         GEngine->AddOnScreenDebugMessage(-1, 4.0f, FColor::Cyan,
             FText::Format(FText::FromString(TEXT("Тэмдэглэлд нэмэгдлээ: {0}")), Title).ToString());
