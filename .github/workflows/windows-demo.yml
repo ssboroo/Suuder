@@ -1,0 +1,48 @@
+name: Build KHAR SUUDER Windows Demo
+
+on:
+  workflow_dispatch:
+    inputs:
+      package_demo:
+        description: "Cook and package the Windows demo after generating the greybox map"
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows-demo:
+    # Requires a Windows self-hosted runner with Unreal Engine 5.6 installed.
+    runs-on: [self-hosted, Windows, X64, UnrealEngine-5.6]
+    timeout-minutes: 180
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate project files
+        shell: pwsh
+        run: python scripts/validate_project.py
+
+      - name: Compile Editor target and generate greybox map
+        shell: pwsh
+        env:
+          UE_ROOT: ${{ runner.tool_cache }}/UnrealEngine/5.6
+        run: ./scripts/build_windows_demo.ps1 -GenerateMap
+
+      - name: Cook and package Windows demo
+        if: ${{ inputs.package_demo }}
+        shell: pwsh
+        env:
+          UE_ROOT: ${{ runner.tool_cache }}/UnrealEngine/5.6
+        run: ./scripts/build_windows_demo.ps1 -Package
+
+      - name: Upload packaged demo
+        if: ${{ inputs.package_demo && success() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: KHAR-SUUDER-Windows-Demo
+          path: Build/WindowsDemo/
+          if-no-files-found: error
+          retention-days: 14
