@@ -27,15 +27,11 @@ jobs:
 
       - name: Compile Editor target and generate greybox map
         shell: pwsh
-        env:
-          UE_ROOT: ${{ runner.tool_cache }}/UnrealEngine/5.6
         run: ./scripts/build_windows_demo.ps1 -GenerateMap
 
       - name: Cook and package Windows demo
         if: ${{ inputs.package_demo }}
         shell: pwsh
-        env:
-          UE_ROOT: ${{ runner.tool_cache }}/UnrealEngine/5.6
         run: ./scripts/build_windows_demo.ps1 -Package
 
       - name: Upload packaged demo
