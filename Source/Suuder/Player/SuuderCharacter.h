@@ -5,7 +5,8 @@
 
 class UCameraComponent;
 class USpotLightComponent;
-class USuuderHUDWidget;\nclass ASuuderStoryBeat;
+class USuuderHUDWidget;
+class ASuuderStoryBeat;
 
 UCLASS()
 class SUUDER_API ASuuderCharacter : public ACharacter {
@@ -20,7 +21,11 @@ public:
     UFUNCTION(BlueprintPure, Category="Suuder|Equipment")
     bool IsFlashlightOn() const { return bFlashlightOn; }
 
-    const TArray<FText>& GetEvidenceJournalEntries() const { return EvidenceJournalEntries; }\n    void BeginStoryDialogue(ASuuderStoryBeat* Beat, const FText& Speaker, const FText& Dialogue, const FText& ChoiceOne, const FText& ChoiceTwo);\n    void EndStoryDialogue();\n    void RecordStoryChoice(FName BeatId, int32 ChoiceIndex);\n    void SetCurrentObjective(const FText& Objective);
+    const TArray<FText>& GetEvidenceJournalEntries() const { return EvidenceJournalEntries; }
+    void BeginStoryDialogue(ASuuderStoryBeat* Beat, const FText& Speaker, const FText& Dialogue, const FText& ChoiceOne, const FText& ChoiceTwo);
+    void EndStoryDialogue();
+    void RecordStoryChoice(FName BeatId, int32 ChoiceIndex);
+    void SetCurrentObjective(const FText& Objective);
 
     UFUNCTION(BlueprintCallable, Category="Suuder|Equipment")
     void AddBattery(float Seconds);
@@ -35,7 +40,9 @@ protected:
     void MoveRight(float Value);
     void ToggleFlashlight();
     void Interact();
-    void ShowJournal();\n    void ChooseStoryOptionOne();\n    void ChooseStoryOptionTwo();
+    void ShowJournal();
+    void ChooseStoryOptionOne();
+    void ChooseStoryOptionTwo();
     void SaveProgress();
     void LoadProgress();
 
@@ -46,7 +53,18 @@ protected:
     TObjectPtr<USpotLightComponent> Flashlight;
 
     UPROPERTY()
-    TObjectPtr<USuuderHUDWidget> HUDWidget;\n\n    TWeakObjectPtr<ASuuderStoryBeat> ActiveStoryBeat;\n\n    UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category="Suuder|Story")\n    TArray<FName> ResolvedStoryBeatIds;\n\n    UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category="Suuder|Story")\n    TArray<int32> StoryChoices;\n\n    UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category="Suuder|Story")\n    FText CurrentObjective = FText::FromString(TEXT("Замын төгсгөлд буй гэрт хүр."));
+    TObjectPtr<USuuderHUDWidget> HUDWidget;
+
+    TWeakObjectPtr<ASuuderStoryBeat> ActiveStoryBeat;
+
+    UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category="Suuder|Story")
+    TArray<FName> ResolvedStoryBeatIds;
+
+    UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category="Suuder|Story")
+    TArray<int32> StoryChoices;
+
+    UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category="Suuder|Story")
+    FText CurrentObjective = FText::FromString(TEXT("Замын төгсгөлд буй гэрт хүр."));
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Suuder|Equipment", meta=(ClampMin="1.0"))
     float MaxBatterySeconds = 420.0f;
