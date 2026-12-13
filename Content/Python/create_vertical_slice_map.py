@@ -74,6 +74,40 @@ def build():
     )
     shadow_event.set_actor_label("HorrorEvent_FirstRoadApparition")
 
+    # First chapter dialogue encounter: an old woman warns the player about the shadow.
+    story_class = unreal.load_class(None, "/Script/Suuder.SuuderStoryBeat")
+    if not story_class:
+        raise RuntimeError("SuuderStoryBeat class unavailable; compile the C++ project first")
+    story_beat = unreal.EditorLevelLibrary.spawn_actor_from_class(
+        story_class, unreal.Vector(500, -260, 100), unreal.Rotator(0, 0, 0)
+    )
+    story_beat.set_actor_label("CH01_Dialogue_OldWoman")
+
+    # A stalker prototype waits beyond the ger and reacts to sight and sound.
+    stalker_class = unreal.load_class(None, "/Script/Suuder.SuuderStalker")
+    if not stalker_class:
+        raise RuntimeError("SuuderStalker class unavailable; compile the C++ project first")
+    stalker = unreal.EditorLevelLibrary.spawn_actor_from_class(
+        stalker_class, unreal.Vector(1900, 600, 110), unreal.Rotator(0, 180, 0)
+    )
+    stalker.set_actor_label("HorrorAI_ShadowStalker_Prototype")
+
+    # Nav mesh volume is needed for AI MoveTo pathfinding in this greybox.
+    nav_volume_class = unreal.NavMeshBoundsVolume
+    nav_volume = unreal.EditorLevelLibrary.spawn_actor_from_class(
+        nav_volume_class, unreal.Vector(-500, 0, 300), unreal.Rotator(0, 0, 0)
+    )
+    nav_volume.set_actor_label("NavigationBounds_Greybox")
+    nav_volume.set_actor_scale3d(unreal.Vector(20, 10, 5))
+
+    audio_class = unreal.load_class(None, "/Script/Suuder.SuuderAmbientDirector")
+    if not audio_class:
+        raise RuntimeError("SuuderAmbientDirector class unavailable; compile the C++ project first")
+    audio_director = unreal.EditorLevelLibrary.spawn_actor_from_class(
+        audio_class, unreal.Vector(0, 0, 0), unreal.Rotator(0, 0, 0)
+    )
+    audio_director.set_actor_label("AudioDirector_AmbientHorror_ConfigureSounds")
+
     spawn_light("Ger_Warm_Light_Blockout", (500, 0, 170), 900.0, (1.0, 0.58, 0.28), 650.0)
     spawn_light("Road_Cold_Light_Blockout", (-1700, 0, 300), 1200.0, (0.48, 0.62, 1.0), 1800.0)
 
